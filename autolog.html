@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>AutoLog | Asistente y Bitácora Vehicular Inteligente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   RESET & SYSTEM
+   ========================================================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+/* ==========================================================================
+   TWITTER / X LIGHT THEME (Soft, Glare-Free)
+   ========================================================================== */
+:root{
+  --bg-main:#f0f2f5;
+  --bg-secondary:#e5e8ed;
+  --bg-card:#ffffff;
+  --bg-card-sub:#f8fafc;
+  --bg-glass:rgba(240,242,245,0.92);
+  --bg-input:#ffffff;
+  --border:#e2e6eb;
+  --border-strong:#cbd2db;
+  --border-focus:#1d9bf0;
+  --text-main:#0f172a;
+  --text-muted:#475569;
+  --text-dim:#64748b;
+  --accent:#1d9bf0;
+  --accent-hover:#1a8cd8;
+  --accent-soft:rgba(29,155,240,0.1);
+  --accent-soft-border:rgba(29,155,240,0.25);
+  --green:#00ba7c;
+  --green-soft:rgba(0,186,124,0.1);
+  --green-soft-border:rgba(0,186,124,0.25);
+  --green-text:#047857;
+  --yellow:#f59e0b;
+  --yellow-soft:rgba(245,158,11,0.1);
+  --yellow-soft-border:rgba(245,158,11,0.25);
+  --yellow-text:#b45309;
+  --red:#f4212e;
+  --red-soft:rgba(244,33,46,0.1);
+  --red-soft-border:rgba(244,33,46,0.25);
+  --red-text:#dc2626;
+  --cyan:#1d9bf0;
+  --purple:#7856ff;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 14px rgba(0,0,0,0.08);
+  --shadow-lg:0 12px 36px rgba(0,0,0,0.12);
+  --radius-xl:20px;
+  --radius-lg:16px;
+  --radius-md:12px;
+  --radius-sm:8px;
+  --font-sans:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+  --card-hover-border:#cbd2db;
+  --aprende-card-bg:#ffffff;
+  --aprende-card-border:#e2e6eb;
+  --aprende-card-hover-border:#1d9bf0;
+  --aprende-tip-bg:rgba(0,186,124,0.07);
+  --aprende-tip-border:#00ba7c;
+  --source-badge-bg:rgba(29,155,240,0.08);
+  --source-badge-border:rgba(29,155,240,0.22);
+  --source-badge-color:#1d9bf0;
+  --modal-overlay:rgba(15,23,42,0.45);
+  --modal-bg:#ffffff;
+  --modal-border:#e2e6eb;
+  --modal-footer-bg:#f0f2f5;
+  --toast-bg:#ffffff;
+  --toast-border:#1d9bf0;
+  --metric-color:#0f172a;
+  --table-header-bg:#f8fafc;
+  --table-hover:rgba(29,155,240,0.04);
+  --scrollbar-track:#f0f2f5;
+  --scrollbar-thumb:#cbd2db;
+  --car-shadow:rgba(0,0,0,0.12);
+  --car-silhouette-fill:#1e293b;
+  --header-bg:#ffffff;
+}
+
+/* ==========================================================================
+   DARK THEME (Deep Neutral Charcoal / Gray - Non-Blue)
+   ========================================================================== */
+[data-theme="dark"]{
+  --bg-main:#0b0c0e;
+  --bg-secondary:#131417;
+  --bg-card:#15171a;
+  --bg-card-sub:#1c1e22;
+  --bg-glass:rgba(11,12,14,0.94);
+  --bg-input:#1c1e22;
+  --border:#282a2f;
+  --border-strong:#3e4249;
+  --border-focus:#1d9bf0;
+  --text-main:#f3f4f6;
+  --text-muted:#9ca3af;
+  --text-dim:#6b7280;
+  --accent:#1d9bf0;
+  --accent-hover:#1a8cd8;
+  --accent-soft:rgba(29,155,240,0.15);
+  --accent-soft-border:rgba(29,155,240,0.32);
+  --green:#10b981;
+  --green-soft:rgba(16,185,129,0.12);
+  --green-soft-border:rgba(16,185,129,0.3);
+  --green-text:#34d399;
+  --yellow:#f59e0b;
+  --yellow-soft:rgba(245,158,11,0.12);
+  --yellow-soft-border:rgba(245,158,11,0.3);
+  --yellow-text:#fbbf24;
+  --red:#ef4444;
+  --red-soft:rgba(239,68,68,0.14);
+  --red-soft-border:rgba(239,68,68,0.32);
+  --red-text:#f87171;
+  --cyan:#38bdf8;
+  --purple:#a78bfa;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.45);
+  --shadow-lg:0 12px 36px rgba(0,0,0,0.6);
+  --card-hover-border:#3e4249;
+  --aprende-card-bg:#15171a;
+  --aprende-card-border:#282a2f;
+  --aprende-card-hover-border:#1d9bf0;
+  --aprende-tip-bg:rgba(16,185,129,0.1);
+  --aprende-tip-border:#10b981;
+  --source-badge-bg:rgba(29,155,240,0.14);
+  --source-badge-border:rgba(29,155,240,0.32);
+  --source-badge-color:#38bdf8;
+  --modal-overlay:rgba(0,0,0,0.65);
+  --modal-bg:#15171a;
+  --modal-border:#282a2f;
+  --modal-footer-bg:#0b0c0e;
+  --toast-bg:#1c1e22;
+  --toast-border:#1d9bf0;
+  --metric-color:#f3f4f6;
+  --table-header-bg:#1c1e22;
+  --table-hover:rgba(255,255,255,0.03);
+  --scrollbar-track:#0b0c0e;
+  --scrollbar-thumb:#282a2f;
+  --car-shadow:rgba(0,0,0,0.7);
+  --car-silhouette-fill:#cbd5e1;
+  --header-bg:#0b0c0e;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans);
+  background:var(--bg-main);
+  color:var(--text-main);
+  min-height:100vh;
+  line-height:1.55;
+  font-size:14.5px;
+  overflow-x:hidden;
+  transition:background .25s ease, color .25s ease;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--scrollbar-track)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:999px}
+
+/* ==========================================================================
+   RESPONSIVE SCALING (PC LARGER / MOBILE COMPACT)
+   ========================================================================== */
+/* Mobile First Defaults */
+.container{max-width:880px;margin:0 auto;padding:12px 14px}
+.row{display:flex;align-items:center;gap:10px}
+.flex-between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr;gap:12px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Desktop PC Enhancements */
+@media(min-width:768px){
+  body{
+    font-size:15.5px;
+    padding-bottom:32px;
+  }
+  .container{
+    max-width:980px;
+    padding:20px 24px;
+  }
+  .grid2{grid-template-columns:repeat(2,1fr);gap:16px}
+  .grid3{grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid4{grid-template-columns:repeat(4,1fr);gap:14px}
+  
+  h1{font-size:1.85rem !important}
+  h2{font-size:1.35rem !important}
+  h3{font-size:1.1rem !important}
+  .metric-huge{font-size:32px !important}
+  .card{padding:24px !important;border-radius:var(--radius-xl) !important}
+  .card-sub:not(.header-odo){padding:18px !important;border-radius:var(--radius-lg) !important}
+  .btn:not(.btn-icon):not(.btn-sm){padding:12px 24px !important;font-size:14.5px !important;min-height:46px !important}
+  .btn-sm{padding:8px 18px !important;font-size:13.5px !important;min-height:38px !important}
+  .car-image-container{width:140px !important;height:72px !important}
+  .desktop-nav{display:flex !important}
+  .bottom-nav{display:none !important}
+}
+
+@media(max-width:767px){
+  body{padding-bottom:76px}
+  .desktop-nav{display:none !important}
+  .bottom-nav{display:flex !important}
+  .car-image-container{width:76px !important;height:42px !important}
+  .top-header{position:relative !important;padding:12px 14px !important;margin-bottom:12px !important}
+  .header-grid{
+    grid-template-columns:auto 1fr auto !important;
+    grid-template-areas:
+      "car identity controls"
+      "odo odo odo" !important;
+    column-gap:10px !important;
+    row-gap:10px !important;
+  }
+  .header-car-name{font-size:1.15rem !important;white-space:normal !important;line-height:1.2 !important}
+  .header-title-row{gap:6px !important;align-items:center !important}
+  .header-year-badge{padding:2px 8px !important;font-size:11px !important}
+  .header-specs-line{font-size:12px !important;margin-top:3px !important}
+  .header-controls{gap:6px !important;align-self:start !important}
+  .header-controls .btn-icon, .header-controls .theme-toggle{width:34px !important;height:34px !important;font-size:15px !important}
+  .header-odo{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    text-align:left !important;
+    padding:8px 14px !important;
+    border-radius:9999px !important;
+  }
+  .odo-label{font-size:11px !important}
+  .odo-value{font-size:17px !important;display:flex;align-items:baseline;gap:4px}
+  .odo-unit{font-size:12px !important}
+  .odo-edit-hint{display:inline-block !important;font-size:11px;color:var(--text-dim);margin-left:2px}
+  .qa-section{margin-bottom:14px !important}
+  .quick-actions-grid{grid-template-columns:1fr 1fr !important;gap:8px !important}
+  .quick-action-card{padding:9px 10px !important;border-radius:12px !important}
+  .qa-row{gap:8px !important}
+  .qa-icon{font-size:18px !important;padding:6px 7px !important;border-radius:9px !important}
+  .qa-title{font-size:12.5px !important;line-height:1.15 !important;margin-bottom:1px !important}
+  .qa-sub{font-size:10.5px !important;line-height:1.2 !important}
+  #toast{top:14px !important;right:14px !important;left:14px !important;justify-content:center;padding:10px 16px !important;font-size:13px !important}
+}
+
+/* ==========================================================================
+   CARDS & SURFACES (Twitter/X flat card style)
+   ========================================================================== */
+.card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:18px;
+  box-shadow:var(--shadow-sm);
+  position:relative;
+  transition:border-color .2s ease, background .25s ease, box-shadow .2s ease;
+}
+.card:hover{border-color:var(--card-hover-border)}
+.card-glass{
+  background:var(--bg-glass);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.card-sub{
+  background:var(--bg-card-sub);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  padding:14px;
+  transition:background .25s ease, border-color .25s ease;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+h1{font-size:1.45rem;font-weight:800;letter-spacing:-0.03em;color:var(--text-main)}
+h2{font-size:1.18rem;font-weight:800;letter-spacing:-0.02em;color:var(--text-main);display:flex;align-items:center;gap:8px}
+h3{font-size:1.05rem;font-weight:700;color:var(--text-main)}
+.mono{font-family:var(--font-mono)}
+.muted{color:var(--text-muted);font-size:13.5px}
+.dim{color:var(--text-dim);font-size:12.5px}
+.label{
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--text-dim);
+  display:block;
+  margin-bottom:8px;
+}
+.metric-huge{
+  font-family:var(--font-mono);
+  font-size:25px;
+  font-weight:800;
+  line-height:1.2;
+  color:var(--metric-color);
+}
+
+/* Badges (Twitter Pill Style) */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 12px;
+  border-radius:9999px;
+  font-size:12px;
+  font-weight:800;
+  line-height:1.2;
+}
+.badge-blue{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-soft-border)}
+.badge-green{background:var(--green-soft);color:var(--green-text);border:1px solid var(--green-soft-border)}
+.badge-yellow{background:var(--yellow-soft);color:var(--yellow-text);border:1px solid var(--yellow-soft-border)}
+.badge-red{background:var(--red-soft);color:var(--red-text);border:1px solid var(--red-soft-border)}
+
+/* ==========================================================================
+   BUTTONS & INPUTS (Twitter / X Pill Style)
+   ========================================================================== */
+button,input,select,textarea{font-family:inherit;outline:none}
+input,select,textarea{font-size:16px}
+@media(min-width:768px){input,select,textarea{font-size:14.5px}}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border-radius:9999px;
+  padding:10px 20px;
+  font-weight:700;
+  font-size:13.5px;
+  cursor:pointer;
+  border:none;
+  transition:all .18s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select:none;
+  text-decoration:none;
+  min-height:42px;
+}
+.btn:active{transform:scale(0.97)}
+.btn-primary{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:none;
+}
+.btn-primary:hover{background:var(--accent-hover)}
+
+.btn-secondary{
+  background:transparent;
+  color:var(--text-main);
+  border:1.5px solid var(--border-strong);
+}
+.btn-secondary:hover{
+  background:var(--accent-soft);
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.btn-danger{
+  background:var(--red-soft);
+  color:var(--red-text);
+  border:1px solid var(--red-soft-border);
+}
+.btn-danger:hover{background:rgba(244,33,46,0.18)}
+
+.btn-sm{padding:7px 16px;font-size:13px;min-height:36px}
+.btn-icon{width:38px;height:38px;padding:0;min-height:unset;border-radius:50%}
+.btn-full{width:100%}
+
+input,select,textarea{
+  background:var(--bg-input);
+  border:1.5px solid var(--border);
+  color:var(--text-main);
+  border-radius:var(--radius-md);
+  padding:10px 14px;
+  width:100%;
+  transition:border-color .2s, box-shadow .2s, background .25s;
+  min-height:44px;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--border-focus);
+  box-shadow:0 0 0 3px rgba(29,155,240,0.15);
+}
+select option{background:var(--bg-card);color:var(--text-main)}
+label.field-label{display:block;font-size:13.5px;font-weight:700;color:var(--text-muted);margin-bottom:6px}
+
+/* ==========================================================================
+   TOP HEADER (Twitter / X Style)
+   ========================================================================== */
+.top-header{
+  background:var(--header-bg);
+  border-bottom:1px solid var(--border);
+  padding:12px 16px;
+  margin-bottom:16px;
+  transition:background .25s ease, border-color .25s ease;
+  position:sticky;
+  top:0;
+  z-index:4000;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.top-header .container{padding:0;margin:0 auto}
+.header-grid{
+  display:grid;
+  grid-template-columns:auto 1fr auto auto;
+  grid-template-areas:"car identity odo controls";
+  align-items:center;
+  gap:16px;
+}
+.header-car{grid-area:car}
+.header-identity{grid-area:identity;min-width:0}
+.header-title-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.header-car-name{white-space:nowrap;margin:0}
+.header-specs-line{margin-top:2px;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header-odo{grid-area:odo;padding:6px 14px;text-align:right;border-radius:var(--radius-md);cursor:pointer}
+.odo-label{font-weight:800;text-transform:uppercase;letter-spacing:0.06em;font-size:11.5px;display:block}
+.odo-value{font-family:var(--font-mono);font-size:20px;font-weight:800;color:var(--accent);line-height:1.15}
+.odo-unit{font-size:13px;color:var(--text-dim)}
+.odo-edit-hint{display:none}
+.header-controls{grid-area:controls;display:flex;align-items:center;gap:10px;flex-shrink:0}
+
+/* Vehicle Showcase in Header */
+.car-image-container{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  position:relative;
+  transition:transform .2s ease;
+}
+.car-image-container:hover{transform:scale(1.04)}
+.car-photo-img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 4px 8px var(--car-shadow));
+}
+.car-svg-container{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  filter:drop-shadow(0 4px 8px var(--car-shadow));
+}
+.car-svg-container svg{
+  width:100%;
+  height:100%;
+}
+
+/* Theme Toggle Button (Circular Twitter Style) */
+.theme-toggle{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1.5px solid var(--border);
+  background:var(--bg-card-sub);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-size:17px;
+  transition:all .2s ease;
+  flex-shrink:0;
+}
+.theme-toggle:hover{
+  background:var(--accent-soft);
+  border-color:var(--accent);
+}
+
+/* ==========================================================================
+   NAVIGATION: DESKTOP TABS VS MOBILE BOTTOM NAV
+   ========================================================================== */
+/* Desktop Pills Nav */
+.desktop-nav{
+  display:flex;
+  gap:8px;
+  background:var(--bg-card-sub);
+  padding:6px;
+  border-radius:9999px;
+  border:1px solid var(--border);
+  margin-bottom:20px;
+}
+.desktop-nav-btn{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 18px;
+  border-radius:9999px;
+  border:none;
+  background:transparent;
+  color:var(--text-muted);
+  font-size:13.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .2s ease;
+  font-family:inherit;
+}
+.desktop-nav-btn:hover{color:var(--text-main);background:rgba(0,0,0,0.04)}
+[data-theme="dark"] .desktop-nav-btn:hover{background:rgba(255,255,255,0.06)}
+.desktop-nav-btn.active{
+  background:var(--accent);
+  color:#ffffff;
+  box-shadow:0 2px 8px rgba(29,155,240,0.35);
+}
+
+/* Mobile Bottom Nav */
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:var(--header-bg);
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  padding:6px 0;
+  padding-bottom:max(6px, env(safe-area-inset-bottom));
+  z-index:5000;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  transition:background .25s ease, border-color .25s ease;
+}
+.nav-item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  padding:4px 8px;
+  border:none;
+  background:none;
+  color:var(--text-dim);
+  font-size:11.5px;
+  font-weight:700;
+  font-family:inherit;
+  cursor:pointer;
+  transition:color .2s;
+  min-width:60px;
+  border-radius:var(--radius-sm);
+}
+.nav-item .nav-icon{font-size:22px;line-height:1;transition:transform .15s}
+.nav-item:hover{color:var(--accent)}
+.nav-item.active{color:var(--accent)}
+.nav-item.active .nav-icon{transform:scale(1.1)}
+.nav-item.active::after{
+  content:'';
+  display:block;
+  width:20px;
+  height:3px;
+  background:var(--accent);
+  border-radius:999px;
+  margin-top:1px;
+}
+
+/* ==========================================================================
+   MODALS
+   ========================================================================== */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:var(--modal-overlay);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .22s ease;
+}
+.modal-overlay.active{opacity:1;pointer-events:auto}
+.modal-box{
+  background:var(--modal-bg);
+  border:1px solid var(--modal-border);
+  border-radius:var(--radius-xl);
+  width:min(490px, 100%);
+  max-height:90vh;
+  overflow-y:auto;
+  box-shadow:var(--shadow-lg);
+  transform:scale(0.96) translateY(12px);
+  transition:transform .22s cubic-bezier(0.16, 1, 0.3, 1), background .25s ease;
+  display:flex;
+  flex-direction:column;
+}
+.modal-overlay.active .modal-box{transform:scale(1) translateY(0)}
+.modal-header{
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.modal-body{padding:20px}
+.modal-footer{
+  padding:16px 20px;
+  border-top:1px solid var(--border);
+  display:flex;
+  gap:10px;
+  background:var(--modal-footer-bg);
+  border-radius:0 0 var(--radius-xl) var(--radius-xl);
+}
+
+/* ==========================================================================
+   PROGRESS GAUGES & HEALTH
+   ========================================================================== */
+.meter-wrap{
+  background:var(--bg-input);
+  border:1px solid var(--border);
+  border-radius:999px;
+  height:14px;
+  overflow:hidden;
+  position:relative;
+}
+.meter-bar{
+  height:100%;
+  border-radius:999px;
+  transition:width .5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.status-pill{
+  padding:16px 20px;
+  border-radius:var(--radius-lg);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+/* ==========================================================================
+   TABLES
+   ========================================================================== */
+.table-wrap{overflow-x:auto;border-radius:var(--radius-md);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;text-align:left}
+@media(min-width:768px){table{font-size:13.5px}}
+th{
+  background:var(--table-header-bg);
+  color:var(--text-dim);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  padding:12px 14px;
+  border-bottom:1px solid var(--border);
+  font-size:11px;
+}
+td{
+  padding:12px 14px;
+  border-bottom:1px solid var(--border);
+  vertical-align:middle;
+}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--table-hover)}
+
+/* ==========================================================================
+   TOAST
+   ========================================================================== */
+#toast{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:var(--toast-bg);
+  border:1.5px solid var(--toast-border);
+  color:var(--text-main);
+  padding:12px 20px;
+  border-radius:9999px;
+  font-size:13.5px;
+  font-weight:700;
+  box-shadow:var(--shadow-lg);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  max-width:calc(100vw - 28px);
+  z-index:99999;
+  transform:translateY(-40px);
+  opacity:0;
+  pointer-events:none;
+  transition:all .3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#toast.show{transform:translateY(0);opacity:1}
+
+/* ==========================================================================
+   APRENDE SECTION (FOOTER MARQUEE)
+   ========================================================================== */
+.aprende-footer-section{
+  margin-top:28px;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+}
+.aprende-bar-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.aprende-marquee-container{
+  width:100%;
+  overflow:hidden;
+  position:relative;
+  padding:6px 0;
+  scrollbar-width:none !important;
+  -ms-overflow-style:none !important;
+}
+.aprende-marquee-container::-webkit-scrollbar{display:none !important;width:0 !important;height:0 !important}
+.aprende-track{
+  display:flex;
+  gap:16px;
+  width:max-content;
+  animation:marqueeScrollSlow 140s linear infinite;
+  padding:4px 6px;
+}
+.aprende-track.paused{animation-play-state:paused}
+
+@keyframes marqueeScrollSlow{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+.aprende-card{
+  width:310px;
+  flex-shrink:0;
+  background:var(--aprende-card-bg);
+  border:1px solid var(--aprende-card-border);
+  border-radius:var(--radius-lg);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-shadow:var(--shadow-sm);
+  transition:all .22s ease;
+  user-select:none;
+  cursor:pointer;
+}
+.aprende-card:hover{
+  border-color:var(--aprende-card-hover-border);
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-md);
+}
+.aprende-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:10px;
+}
+.source-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--source-badge-bg);
+  border:1px solid var(--source-badge-border);
+  color:var(--source-badge-color);
+  padding:4px 12px;
+  border-radius:9999px;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:0.02em;
+  text-transform:uppercase;
+  max-width:200px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.aprende-card-title{
+  font-size:15px;
+  font-weight:800;
+  color:var(--text-main);
+  line-height:1.4;
+  margin-bottom:8px;
+}
+.aprende-card-desc{
+  font-size:13.5px;
+  color:var(--text-muted);
+  line-height:1.55;
+  margin-bottom:12px;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.aprende-card-tip{
+  background:var(--aprende-tip-bg);
+  border-left:3px solid var(--aprende-tip-border);
+  padding:8px 11px;
+  border-radius:6px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--green-text);
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+}
+.aprende-card-footer-hint{
+  font-size:11.5px;
+  color:var(--text-dim);
+  text-align:right;
+  margin-top:6px;
+  font-weight:700;
+}
+
+@keyframes pulseDot{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:0.4;transform:scale(0.85)}
+}
+.pulse-live{
+  width:9px;
+  height:9px;
+  background:var(--green);
+  border-radius:50%;
+  display:inline-block;
+  box-shadow:0 0 8px var(--green);
+  animation:pulseDot 1.8s infinite;
+}
+
+/* Action cards */
+.action-card{
+  text-align:left;
+  cursor:pointer;
+  border:1px solid var(--border);
+  background:var(--bg-card);
+  border-radius:var(--radius-lg);
+  padding:16px;
+  transition:all .2s ease;
+}
+.action-card:hover{
+  border-color:var(--accent);
+  box-shadow:var(--shadow-md);
+  transform:translateY(-2px);
+}
+@media(min-width:768px){.action-card{padding:20px}}
+.qa-row{gap:14px}
+.qa-icon{font-size:26px;padding:8px 12px;border-radius:12px;flex-shrink:0;line-height:1.1}
+.qa-text{min-width:0;flex:1}
+.qa-title{font-size:15.5px;display:block;color:var(--text-main);margin-bottom:2px;font-weight:700}
+.qa-sub{font-size:13px;display:block}
+
+/* Range Slider */
+input[type="range"]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  height:6px;
+  border-radius:9999px;
+  background:var(--border);
+  border:none;
+  outline:none;
+  min-height:6px;
+  padding:0;
+  box-shadow:none;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:var(--accent);
+  cursor:pointer;
+  border:3px solid var(--bg-card);
+  box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+input[type="range"]:focus{box-shadow:none}
+
+.onboard-hero{
+  min-height:75vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px 16px;
+  gap:24px;
+}
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+<div id="app"></div>
+<div id="modalContainer"></div>
+
+<script>
+/* ==========================================================================
+   CAR IMAGE ASSETS & SILHOUETTES
+   ========================================================================== */
+const CAR_SVGS = {
+  // Generic Silhouette / Shadow for 'Personalizado'
+  generic: `<svg viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Soft Contact Shadow -->
+    <ellipse cx="80" cy="68" rx="65" ry="6" fill="var(--car-shadow)"/>
+    <!-- Aerodynamic Silhouette Body -->
+    <path d="M12 56c0-4 3-7 6-8l16-16c6-6 14-9 22-9h46c10 0 18 4 24 10l18 15c4 3 6 7 6 11v5c0 2-2 4-4 4h-12a14 14 0 00-28 0H54a14 14 0 00-28 0H16c-2 0-4-2-4-4v-3z" fill="var(--car-silhouette-fill)"/>
+    <!-- Windows -->
+    <path d="M58 27h24v17H40l14-14c1-2 2-3 4-3z" fill="var(--bg-main)" opacity="0.45"/>
+    <path d="M86 27h18c3 0 6 1 8 3l12 14H86V27z" fill="var(--bg-main)" opacity="0.45"/>
+    <!-- Wheel Rims -->
+    <circle cx="40" cy="57" r="11" fill="#1e293b"/>
+    <circle cx="40" cy="57" r="6" fill="#94a3b8"/>
+    <circle cx="120" cy="57" r="11" fill="#1e293b"/>
+    <circle cx="120" cy="57" r="6" fill="#94a3b8"/>
+  </svg>`,
+
+  // Modern Sedan (Versa, Jetta, Corolla, Civic, etc.)
+  sedan: `<svg viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="80" cy="68" rx="66" ry="6" fill="var(--car-shadow)"/>
+    <path d="M10 55c0-4 2-7 5-9l18-17c5-5 13-8 20-8h45c9 0 17 3 22 8l24 18c3 2 5 5 5 8v6c0 2-2 4-4 4h-11a14 14 0 00-28 0H55a14 14 0 00-28 0H14c-2 0-4-2-4-4v-4z" fill="var(--car-silhouette-fill)"/>
+    <path d="M55 25h26v17H38l14-14c1-2 2-3 3-3z" fill="var(--bg-main)" opacity="0.55"/>
+    <path d="M85 25h18c3 0 6 1 8 3l15 14H85V25z" fill="var(--bg-main)" opacity="0.55"/>
+    <circle cx="41" cy="57" r="12" fill="#1e293b"/>
+    <circle cx="41" cy="57" r="7" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="122" cy="57" r="12" fill="#1e293b"/>
+    <circle cx="122" cy="57" r="7" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/>
+  </svg>`,
+
+  // Compact Hatchback (March, Yaris, Ibiza)
+  hatch: `<svg viewBox="0 0 150 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="75" cy="68" rx="60" ry="6" fill="var(--car-shadow)"/>
+    <path d="M12 55c0-4 2-7 5-9l15-15c5-5 11-7 18-7h36c7 0 13 3 17 8l17 14c3 3 5 6 5 9v6c0 2-2 4-4 4h-9a14 14 0 00-28 0H52a14 14 0 00-28 0H16c-2 0-4-2-4-4v-5z" fill="var(--car-silhouette-fill)"/>
+    <path d="M50 28h24v16H36l12-13c1-2 2-3 2-3z" fill="var(--bg-main)" opacity="0.55"/>
+    <path d="M78 28h15c2 0 5 1 6 3l13 13H78V28z" fill="var(--bg-main)" opacity="0.55"/>
+    <circle cx="38" cy="57" r="12" fill="#1e293b"/>
+    <circle cx="38" cy="57" r="7" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="112" cy="57" r="12" fill="#1e293b"/>
+    <circle cx="112" cy="57" r="7" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/>
+  </svg>`,
+
+  // SUV (Kicks, RAV4, CR-V, Tiguan, CX-5, etc.)
+  suv: `<svg viewBox="0 0 165 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="82" cy="72" rx="68" ry="6" fill="var(--car-shadow)"/>
+    <path d="M10 56c0-5 3-8 6-10l15-18c5-6 13-9 21-9h52c8 0 15 3 20 8l19 18c3 3 5 7 5 11v6c0 2-2 4-4 4h-12a15 15 0 00-30 0H58a15 15 0 00-30 0H14c-2 0-4-2-4-4v-6z" fill="var(--car-silhouette-fill)"/>
+    <path d="M54 23h28v19H36l15-16c1-2 2-3 3-3z" fill="var(--bg-main)" opacity="0.55"/>
+    <path d="M86 23h24c3 0 6 1 8 4l14 15H86V23z" fill="var(--bg-main)" opacity="0.55"/>
+    <circle cx="43" cy="60" r="13" fill="#1e293b"/>
+    <circle cx="43" cy="60" r="7.5" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="124" cy="60" r="13" fill="#1e293b"/>
+    <circle cx="124" cy="60" r="7.5" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/>
+  </svg>`,
+
+  // Pickup Truck (Hilux)
+  pickup: `<svg viewBox="0 0 175 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="87" cy="73" rx="72" ry="6" fill="var(--car-shadow)"/>
+    <path d="M10 56c0-4 2-7 5-9l14-15c4-4 10-6 16-6h32v-5c0-2 2-3 3-3h50c4 0 7 2 9 5l16 14c3 3 4 6 4 9v11c0 2-2 4-4 4h-12a15 15 0 00-30 0H62a15 15 0 00-30 0H14c-2 0-4-2-4-4v-5z" fill="var(--car-silhouette-fill)"/>
+    <path d="M48 30h28v17H32l14-14c1-2 2-3 2-3z" fill="var(--bg-main)" opacity="0.55"/>
+    <path d="M82 22h32c2 0 5 1 6 3l14 14H82V22z" fill="var(--bg-main)" opacity="0.55"/>
+    <circle cx="47" cy="60" r="13" fill="#1e293b"/>
+    <circle cx="47" cy="60" r="7.5" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="134" cy="60" r="13" fill="#1e293b"/>
+    <circle cx="134" cy="60" r="7.5" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/>
+  </svg>`
+};
+
+const CAR_BODY_MAP = {
+  "Versa":"sedan","March":"hatch","Sentra":"sedan","Kicks":"suv",
+  "Aveo":"sedan","Onix":"sedan","Trax":"suv",
+  "Jetta":"sedan","Vento":"sedan","Tiguan":"suv",
+  "Corolla":"sedan","Yaris":"hatch","RAV4":"suv","Hilux":"pickup",
+  "Civic":"sedan","CR-V":"suv","City":"sedan",
+  "Rio":"sedan","Forte":"sedan","Sportage":"suv",
+  "Accent":"sedan","Creta":"suv","Tucson":"suv",
+  "Mazda 3":"sedan","CX-30":"suv","CX-5":"suv",
+  "Ibiza":"hatch","Leon":"sedan",
+  "Otro vehículo":"generic"
+};
+
+function getCarMediaHTML(v){
+  if(!v) return CAR_SVGS.generic;
+  // Custom uploaded photo (if user sets their own file)
+  if(v.customImage){
+    return `<img src="${v.customImage}" class="car-photo-img" alt="${v.brand} ${v.model}"/>`;
+  }
+  // Personalizado -> Generic car silhouette / shadow as requested
+  if(v.brand === 'Personalizado' || v.model === 'Otro vehículo'){
+    return `<div class="car-svg-container">${CAR_SVGS.generic}</div>`;
+  }
+  // Consistent vector body silhouette for all cars (including Chevrolet Onix)
+  const bodyType = CAR_BODY_MAP[v.model] || 'sedan';
+  return `<div class="car-svg-container">${CAR_SVGS[bodyType] || CAR_SVGS.generic}</div>`;
+}
+
+/* ==========================================================================
+   CATALOG DATABASE
+   ========================================================================== */
+const CATALOG = {
+  "Nissan": {
+    "Versa":    {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"5W-30 Sintético", oilInt:10000, oilCap:4.2, psi:32, bat:"12V / 400 CCA", eng:"1.6L 4 Cil.", fuel:"Magna (87 oct)", tank:41},
+    "March":    {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023], oil:"5W-30 Semisintético", oilInt:7500, oilCap:3.8, psi:30, bat:"12V / 350 CCA", eng:"1.6L 4 Cil.", fuel:"Magna (87 oct)", tank:41},
+    "Sentra":   {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"0W-20 / 5W-30 Sintético", oilInt:10000, oilCap:4.4, psi:33, bat:"12V / 450 CCA", eng:"2.0L 4 Cil.", fuel:"Magna (87 oct)", tank:47},
+    "Kicks":    {years:[2017,2018,2019,2020,2021,2022,2023,2024], oil:"5W-30 Sintético", oilInt:10000, oilCap:4.0, psi:35, bat:"12V / 450 CCA", eng:"1.6L 4 Cil.", fuel:"Magna (87 oct)", tank:41}
+  },
+  "Chevrolet": {
+    "Aveo":     {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"5W-30 Semisintético", oilInt:7500, oilCap:3.75, psi:30, bat:"12V / 350 CCA", eng:"1.5L 4 Cil.", fuel:"Magna (87 oct)", tank:45},
+    "Onix":     {years:[2020,2021,2022,2023,2024], oil:"5W-30 dexos1 Sintético", oilInt:10000, oilCap:4.0, psi:33, bat:"12V / 400 CCA", eng:"1.0T / 1.2T Turbo", fuel:"Premium (92 oct)", tank:44},
+    "Trax":     {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"5W-30 dexos1 Sintético", oilInt:10000, oilCap:4.2, psi:35, bat:"12V / 500 CCA", eng:"1.4T / 1.8L", fuel:"Premium (92 oct)", tank:53}
+  },
+  "Volkswagen": {
+    "Jetta":    {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"5W-40 Sintético VW 502", oilInt:10000, oilCap:4.5, psi:35, bat:"12V / 480 CCA", eng:"1.4T / 2.0L / 2.5L", fuel:"Premium (92 oct)", tank:55},
+    "Vento":    {years:[2015,2016,2017,2018,2019,2020,2021,2022], oil:"5W-40 / 5W-30 Sintético", oilInt:10000, oilCap:4.0, psi:32, bat:"12V / 420 CCA", eng:"1.6L 4 Cil.", fuel:"Magna (87 oct)", tank:45},
+    "Tiguan":   {years:[2017,2018,2019,2020,2021,2022,2023,2024], oil:"5W-40 / 0W-20 VW 508", oilInt:10000, oilCap:5.0, psi:36, bat:"12V / 520 CCA", eng:"1.4T / 2.0T TSI", fuel:"Premium (92 oct)", tank:58}
+  },
+  "Toyota": {
+    "Corolla":  {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"0W-20 Sintético ILSAC", oilInt:10000, oilCap:4.2, psi:33, bat:"12V / 440 CCA", eng:"1.8L / 2.0L DOHC", fuel:"Magna (87 oct)", tank:50},
+    "Yaris":    {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"0W-20 / 5W-30 Sintético", oilInt:10000, oilCap:3.6, psi:32, bat:"12V / 360 CCA", eng:"1.5L 4 Cil.", fuel:"Magna (87 oct)", tank:42},
+    "RAV4":     {years:[2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"0W-20 Sintético ILSAC", oilInt:10000, oilCap:4.6, psi:35, bat:"12V / 500 CCA", eng:"2.5L Dynamic Force", fuel:"Magna (87 oct)", tank:55},
+    "Hilux":    {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"5W-30 / 15W-40 Diésel/Gas", oilInt:10000, oilCap:5.9, psi:36, bat:"12V / 550 CCA", eng:"2.7L Gas / 2.8L Diésel", fuel:"Magna / Diésel", tank:80}
+  },
+  "Honda": {
+    "Civic":    {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"0W-20 Sintético API SP", oilInt:10000, oilCap:3.7, psi:35, bat:"12V / 410 CCA", eng:"1.5T / 2.0L i-VTEC", fuel:"Premium (92 oct)", tank:47},
+    "CR-V":     {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"0W-20 Sintético API SP", oilInt:10000, oilCap:4.0, psi:35, bat:"12V / 480 CCA", eng:"1.5T Turbo / 2.4L", fuel:"Premium (92 oct)", tank:53},
+    "City":     {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"0W-20 Sintético", oilInt:10000, oilCap:3.5, psi:32, bat:"12V / 380 CCA", eng:"1.5L i-VTEC", fuel:"Magna (87 oct)", tank:40}
+  },
+  "Kia": {
+    "Rio":      {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023], oil:"5W-30 Sintético API SN", oilInt:10000, oilCap:3.6, psi:32, bat:"12V / 360 CCA", eng:"1.6L MPI", fuel:"Magna (87 oct)", tank:45},
+    "Forte":    {years:[2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"5W-30 / 0W-20 Sintético", oilInt:10000, oilCap:4.0, psi:34, bat:"12V / 450 CCA", eng:"2.0L Atkinson / 1.6T", fuel:"Magna (87 oct)", tank:53},
+    "Sportage": {years:[2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"5W-30 Sintético", oilInt:10000, oilCap:4.8, psi:35, bat:"12V / 480 CCA", eng:"2.4L / 2.0L Nu", fuel:"Premium (92 oct)", tank:62}
+  },
+  "Hyundai": {
+    "Accent":   {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023], oil:"5W-30 Sintético", oilInt:10000, oilCap:3.6, psi:32, bat:"12V / 360 CCA", eng:"1.6L Gamma", fuel:"Magna (87 oct)", tank:45},
+    "Creta":    {years:[2017,2018,2019,2020,2021,2022,2023,2024], oil:"5W-30 Sintético", oilInt:10000, oilCap:4.0, psi:33, bat:"12V / 400 CCA", eng:"1.5L / 1.4T Turbo", fuel:"Magna (87 oct)", tank:50},
+    "Tucson":   {years:[2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"5W-30 Sintético", oilInt:10000, oilCap:4.8, psi:35, bat:"12V / 480 CCA", eng:"2.0L / 2.5L Smartstream", fuel:"Magna (87 oct)", tank:62}
+  },
+  "Mazda": {
+    "Mazda 3":  {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"0W-20 Skyactiv Sintético", oilInt:10000, oilCap:4.5, psi:36, bat:"12V / 450 CCA", eng:"2.5L / 2.0L Skyactiv-G", fuel:"Magna (87 oct)", tank:51},
+    "CX-30":    {years:[2020,2021,2022,2023,2024], oil:"0W-20 Skyactiv Sintético", oilInt:10000, oilCap:4.5, psi:36, bat:"12V / 470 CCA", eng:"2.5L Skyactiv-G", fuel:"Magna (87 oct)", tank:51},
+    "CX-5":     {years:[2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"0W-20 Skyactiv Sintético", oilInt:10000, oilCap:4.8, psi:35, bat:"12V / 500 CCA", eng:"2.5L Turbo / N.A.", fuel:"Magna / Premium", tank:56}
+  },
+  "Seat": {
+    "Ibiza":    {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"5W-40 VW 502 Sintético", oilInt:10000, oilCap:4.0, psi:33, bat:"12V / 380 CCA", eng:"1.0T TSI / 1.6L MPI", fuel:"Magna / Premium", tank:40},
+    "Leon":     {years:[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024], oil:"5W-40 / 0W-20 Sintético", oilInt:10000, oilCap:4.5, psi:34, bat:"12V / 450 CCA", eng:"1.4T / 2.0T TSI", fuel:"Premium (92 oct)", tank:50}
+  },
+  "Personalizado": {
+    "Otro vehículo": {years:[2000,2005,2010,2015,2018,2020,2022,2024], oil:"5W-30 Sintético General", oilInt:7500, oilCap:4.0, psi:32, bat:"12V Estándar", eng:"Consultar manual", fuel:"Magna (87 oct)", tank:45}
+  }
+};
+
+/* ==========================================================================
+   APRENDE DATA
+   ========================================================================== */
+const APRENDE_DATA = [
+  {source:"PROFECO",sourceFull:"PROFECO | Laboratorio del Consumidor",sourceIcon:"🏛️",cat:"🛞 Neumáticos",title:"¿Cómo saber si tus llantas ya están lisas?",desc:"Busca la marquita 'TWI' en la orilla de la llanta. Si la goma llegó al borde de 1.6 mm, ya no frenará bien en lluvia. Cámbialas antes de que patinen.",tip:"Regla PROFECO: Si el dibujo tiene menos de 2 mm de profundidad, es momento de cambiarlas."},
+  {source:"SAE Intl.",sourceFull:"SAE International | Norma Técnica J300",sourceIcon:"🌐",cat:"🛢️ Aceite",title:"¿Por qué NUNCA debes mezclar aceites diferentes?",desc:"Cada marca usa aditivos químicos distintos. Mezclar viscosidades rompe la lubricación y desgasta tu motor al arrancar. Usa siempre el recomendado.",tip:"Norma SAE: Al rellenar en emergencia, pon siempre la viscosidad que indica el tapón del motor."},
+  {source:"Manual OEM",sourceFull:"Manual de Propietario OEM | Fabricantes",sourceIcon:"📖",cat:"⚙️ Mantenimiento",title:"Regla de oro: Filtro de aceite nuevo SIEMPRE",desc:"El filtro viejo acumula suciedad y virutas metálicas. Si pones aceite limpio con filtro sucio, se contamina en 5 minutos. El filtro cuesta muy poco comparado al motor.",tip:"Recomendación: Cambia siempre filtro y aceite juntos sin excepción."},
+  {source:"Brembo Frenos",sourceFull:"Brembo Brakes | Manual de Seguridad",sourceIcon:"🛑",cat:"🛑 Frenos",title:"El líquido de frenos absorbe agua del aire",desc:"Con el tiempo, el líquido de frenos acumula humedad ambiental. En frenadas fuertes esa agua hierve y el pedal se va hasta el fondo sin frenar bien. No lo descuides.",tip:"Estándar Brembo: Remplaza el líquido de frenos cada 2 años o 40,000 km."},
+  {source:"Michelin",sourceFull:"Michelin Tyre Guide | Presión y Seguridad",sourceIcon:"🛞",cat:"🛞 Presión",title:"Revisa la presión de tus llantas en frío",desc:"Al circular, la fricción calienta el aire y la presión sube sola. Si sacas aire a una llanta caliente, luego quedará peligrosamente desinflada al enfriarse.",tip:"Consejo Michelin: Mide la presión por la mañana antes de salir o tras 2 horas de reposo."},
+  {source:"NGK Bujías",sourceFull:"NGK Spark Plugs | Dpto. de Ingeniería",sourceIcon:"⚡",cat:"⚡ Encendido",title:"Bujías de Iridio: duran hasta 100,000 km",desc:"Las bujías baratas de cobre duran solo 25,000 km. Las de Iridio dan una chispa más potente, ahorran gasolina y protegen tu motor. No compres bujías chafas por ahorrar.",tip:"Dato técnico: Si tu auto traía Iridio de fábrica, nunca instales bujías comunes de cobre."},
+  {source:"Interstate",sourceFull:"Interstate Batteries | Battery Council Intl.",sourceIcon:"🔋",cat:"🔋 Batería",title:"La batería dura de 3 a 4 años en promedio",desc:"El calor intenso del motor desgasta las celdas internas. Si al encender las luces parpadean o el auto tarda un segundo más en girar, tu batería está al límite.",tip:"Prueba rápida: Si notas que el arranque es pesado, hazle una prueba de carga en un taller."},
+  {source:"Prestone",sourceFull:"Prestone Labs | Refrigeración Automotriz",sourceIcon:"💧",cat:"💧 Refrigeración",title:"¡Nunca uses agua en lugar de anticongelante!",desc:"El agua corriente oxida la bomba y el radiador de aluminio por dentro, y hierve a 100°C. El anticongelante 50/50 protege contra el sarro y resiste mucho más calor.",tip:"Advertencia: Usa siempre anticongelante 50/50 listo para usar y jamás agua de la llave."},
+  {source:"EPA Energía",sourceFull:"EPA & US Dept. of Energy | Guía de Ahorro",sourceIcon:"⛽",cat:"⛽ Combustible",title:"El mito de calentar el coche 10 minutos parado",desc:"En autos modernos no sirve de nada dejarlo en ralentí y solo tiras gasolina. El motor se calienta mucho mejor rodando suavemente durante los primeros 5 minutos.",tip:"Hábito eficiente: Enciende, espera 30 segundos a que suba el aceite y avanza con suavidad."},
+  {source:"NHTSA",sourceFull:"NHTSA | Seguridad Vial de EE. UU.",sourceIcon:"⚠️",cat:"⚠️ Tablero",title:"¿La luz Check Engine parpadea? ¡Alerta roja!",desc:"Si la luz está fija, puedes llevarlo a revisar en la semana. Pero si PARPADEA, apaga el auto de inmediato: está fallando un cilindro y puede incendiarse el escape.",tip:"Emergencia: Si el Check Engine parpadea, oríllate de inmediato y no sigas rodando."},
+  {source:"ASE Mecánicos",sourceFull:"ASE | Automotive Service Excellence",sourceIcon:"🔧",cat:"🛞 Rotación",title:"Rota las llantas cada 10,000 km",desc:"Las llantas de adelante cargan el peso del motor, la dirección y la mayor parte del frenado. Rotarlas adelante-atrás hace que las cuatro se desgasten parejo.",tip:"Ahorro: Rota tus llantas en cada cambio de aceite para que te duren hasta 2 años más."},
+  {source:"Mobil 1",sourceFull:"ExxonMobil Tribology | Investigación de Lubricación",sourceIcon:"🛢️",cat:"🛢️ Aceite",title:"¿Vale la pena pagar por aceite sintético?",desc:"Sí. El aceite sintético aguanta 10,000 km sin degradarse ni crear carbón en el motor, mientras que el mineral se quema a los 5,000 km. Te ahorra visitas al taller.",tip:"Inversión: Para motores modernos o tráfico diario, el aceite sintético cuida mejor tu inversión."},
+  {source:"Bridgestone",sourceFull:"Bridgestone Tyre Safety | Eficiencia",sourceIcon:"🛞",cat:"⛽ Consumo",title:"Llantas desinfladas = Más gasto de gasolina",desc:"Una llanta baja hace que el motor trabaje forzado para moverse y se desgasta por los costados. Revisar la presión cada 15 días te ahorra hasta 1 tanque de gasolina al año.",tip:"Calibración: Mantén la presión en los PSI que indica la etiqueta del marco de tu puerta."},
+  {source:"CarMD",sourceFull:"CarMD | Índice de Salud Vehicular",sourceIcon:"🔍",cat:"⚠️ Sensores",title:"¿Check Engine prendido? Revisa el tapón de gasolina",desc:"Si no apretaste bien el tapón de gasolina con varios clics, el sistema cree que hay una fuga de vapores y enciende la alarma del tablero. Apriétalo bien antes de alarmarte.",tip:"Tip común: Gira el tapón hasta que truene al menos 3 clics cada vez que cargues."},
+  {source:"Denso Clima",sourceFull:"Denso Automotive | Sistemas de Clima",sourceIcon:"🌬️",cat:"🌬️ Cabina",title:"¿Cristales empañados o mal olor en el clima?",desc:"Tu filtro de cabina se llena de polvo, hojas y moho detrás de la guantera. Cámbialo cada año; cuesta poco, desempaña rápido los vidrios y respiras aire limpio.",tip:"Salud y confort: Remplázalo cada 15,000 km o cada año."},
+  {source:"PROFECO",sourceFull:"PROFECO | Derechos del Consumidor en Talleres",sourceIcon:"🏛️",cat:"💡 Consejos",title:"Exige tus refacciones viejas en el taller",desc:"Por norma de ley, el taller mecánico está obligado a entregarte tus piezas usadas cambiadas (filtros, bujías, balatas) para comprobar que realmente hicieron el cambio.",tip:"Consejo PROFECO: Marca discretamente tus filtros viejos con pluma antes de meter el auto."}
+];
+
+/* ==========================================================================
+   PERSISTENCE LAYER (LOCALSTORAGE)
+   ========================================================================== */
+const DB = {
+  get(key, fallback){
+    try{
+      const data = localStorage.getItem('autolog_' + key);
+      return data !== null ? JSON.parse(data) : fallback;
+    }catch(e){ return fallback; }
+  },
+  set(key, val){
+    try{ localStorage.setItem('autolog_' + key, JSON.stringify(val)); }catch(e){}
+  },
+  del(key){
+    try{ localStorage.removeItem('autolog_' + key); }catch(e){}
+  }
+};
+
+/* Application State */
+let vehicle = DB.get('vehicle', null);
+let log = DB.get('log', []);
+let fuels = DB.get('fuels', []);
+let activeTab = 'dashboard';
+let currentAprendeList = [...APRENDE_DATA];
+let isMarqueePaused = false;
+
+/* ==========================================================================
+   THEME LOGIC
+   ========================================================================== */
+function getTheme(){ return DB.get('theme', 'light'); }
+function setTheme(t){
+  DB.set('theme', t);
+  document.documentElement.setAttribute('data-theme', t);
+  const icon = document.getElementById('themeIcon');
+  if(icon) icon.textContent = t === 'dark' ? '☀️' : '🌙';
+}
+function toggleTheme(){
+  setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+}
+(function(){
+  if(getTheme() === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+})();
+
+/* ==========================================================================
+   HELPERS & CALCULATIONS
+   ========================================================================== */
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function fmt(num){ return (Number(num) || 0).toLocaleString('es-MX'); }
+function fmtMoney(num){ return '$' + (Number(num) || 0).toLocaleString('es-MX', {minimumFractionDigits:0, maximumFractionDigits:2}); }
+function fmtDate(iso){
+  if(!iso) return '—';
+  try{
+    const d = new Date(iso + 'T12:00:00');
+    return d.toLocaleDateString('es-MX', {day:'2-digit', month:'short', year:'numeric'});
+  }catch{ return iso; }
+}
+function today(){ return new Date().toISOString().slice(0, 10); }
+
+function showToast(msg, isSuccess = true){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.innerHTML = (isSuccess ? '✅ ' : '⚠️ ') + msg;
+  t.style.borderColor = isSuccess ? 'var(--green)' : 'var(--yellow)';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function getVehicleSpecs(){
+  if(!vehicle) return {};
+  return CATALOG[vehicle.brand]?.[vehicle.model] || {
+    oil:"5W-30 Sintético", oilInt:10000, oilCap:4.0, psi:32, bat:"12V Estándar", eng:"Estándar", fuel:"Magna (87 oct)", tank:45
+  };
+}
+
+function getCurrentOdometer(){
+  const base = Number(vehicle?.odometer) || 0;
+  const logKms = log.map(e => Number(e.km)).filter(n => !isNaN(n) && n > 0);
+  const fuelKms = fuels.map(e => Number(e.km)).filter(n => !isNaN(n) && n > 0);
+  return Math.max(base, ...logKms, ...fuelKms);
+}
+
+function getOilStatus(){
+  const sp = getVehicleSpecs();
+  const oilInt = Number(sp.oilInt) || 10000;
+  const oilLogs = log.filter(e => e.type === 'oil').sort((a,b) => b.km - a.km);
+  const lastKm = oilLogs.length > 0 ? Number(oilLogs[0].km) : (Number(vehicle?.odometer) || 0);
+  const curKm = getCurrentOdometer();
+  const done = Math.max(0, curKm - lastKm);
+  const remaining = oilInt - done;
+  const pct = Math.min(Math.max(done / oilInt, 0), 1);
+  let status = 'green';
+  if(remaining <= 0 || pct >= 0.95) status = 'red';
+  else if(pct >= 0.70) status = 'yellow';
+  return { lastKm, curKm, done, remaining, oilInt, pct, status, lastDate: oilLogs[0]?.date, nextKm: lastKm + oilInt };
+}
+
+function getFuelStats(){
+  const real = fuels.filter(f => Number(f.liters) > 0.5).sort((a,b) => a.km - b.km);
+  if(real.length < 2) return null;
+  const totalKm = real[real.length - 1].km - real[0].km;
+  const totalL = real.slice(1).reduce((s,f) => s + (Number(f.liters)||0), 0);
+  const totalSpent = real.reduce((s,f) => s + ((Number(f.liters)||0) * (Number(f.ppl)||0)), 0);
+  if(!totalL || totalKm <= 0) return null;
+  return { kmL: (totalKm / totalL).toFixed(1), costKm: (totalSpent / totalKm).toFixed(2), totalSpent: totalSpent.toFixed(0), totalL: totalL.toFixed(1), count: real.length };
+}
+
+function calURL(title, date, desc){
+  const d = date.replace(/-/g,'');
+  return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+    action:'TEMPLATE', text:title, dates:d+'T090000/'+d+'T100000', details:desc, location:'Taller automotriz'
+  });
+}
+
+function svcLabel(t){
+  return {
+    oil:'🛢️ Aceite y filtro', brakes:'🛑 Frenos (balatas)', filters:'🌬️ Filtros aire/cabina',
+    tires:'🛞 Llantas (rotación)', battery:'🔋 Batería', ac:'❄️ Aire acondicionado',
+    spark:'⚡ Bujías de encendido', coolant:'💧 Anticongelante', other:'🔧 Mantenimiento general'
+  }[t] || ('🔧 ' + t);
+}
+
+/* ==========================================================================
+   RENDER CORE
+   ========================================================================== */
+function renderApp(){
+  const app = document.getElementById('app');
+  if(!app) return;
+  app.innerHTML = vehicle ? mainAppHTML() : onboardingHTML();
+  renderBottomAprende();
+  if(vehicle && activeTab === 'dashboard') updateOilCalculatorEstimates();
+}
+
+/* ==========================================================================
+   ONBOARDING VIEW
+   ========================================================================== */
+function onboardingHTML(){
+  return `
+  <div class="onboard-hero">
+    <div class="card card-glass" style="width:min(490px,100%);padding:28px;border-radius:var(--radius-xl)">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:-10px">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
+          <span id="themeIcon">${getTheme()==='dark'?'☀️':'🌙'}</span>
+        </button>
+      </div>
+
+      <div style="text-align:center;margin-bottom:22px">
+        <div class="car-image-container" id="onboardCarMedia" style="width:140px;height:75px;margin:0 auto 12px">
+          ${CAR_SVGS.sedan}
+        </div>
+        <h1 style="margin-bottom:6px">AutoLog</h1>
+        <p class="muted" style="font-size:13.5px">Tu asistente vehicular inteligente. Configura tu automóvil para calcular mantenimiento de aceite, bitácora y rendimiento.</p>
+      </div>
+
+      <div class="card-sub" style="margin-bottom:18px;border-radius:var(--radius-lg)">
+        <span class="label" style="color:var(--accent)">Paso 1: Selecciona tu auto</span>
+        <form id="onboardForm" onsubmit="handleOnboardSubmit(event)">
+          <div style="margin-bottom:14px">
+            <label class="field-label">Marca del vehículo</label>
+            <select id="ob_brand" required onchange="handleBrandChange(this.value)">
+              <option value="">— Selecciona la marca —</option>
+              ${Object.keys(CATALOG).map(b => `<option value="${b}">${b}</option>`).join('')}
+            </select>
+          </div>
+
+          <div style="margin-bottom:14px">
+            <label class="field-label">Modelo</label>
+            <select id="ob_model" disabled required onchange="handleModelChange(this.value)">
+              <option value="">— Primero elige la marca —</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom:14px">
+            <label class="field-label">Año</label>
+            <select id="ob_year" disabled required>
+              <option value="">— Primero elige el modelo —</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom:16px">
+            <label class="field-label">Kilometraje actual en tu odómetro (km)</label>
+            <input type="number" id="ob_odo" min="0" max="999999" placeholder="Ej: 45000" required/>
+            <span class="dim">Ingresa los kilómetros que marca tu odómetro hoy.</span>
+          </div>
+
+          <div id="ob_preview" style="display:none;margin-bottom:16px" class="card-sub"></div>
+
+          <button type="submit" class="btn btn-primary btn-full" style="font-size:15px;min-height:48px">
+            <b>Iniciar mi Bitácora →</b>
+          </button>
+        </form>
+      </div>
+      <p class="dim" style="text-align:center">Tus datos se guardan en tu navegador. 100% privado y sin registros.</p>
+    </div>
+
+    <!-- APRENDE CARDS ON ONBOARDING -->
+    <div style="width:100%;max-width:980px;margin-top:8px">
+      <div style="text-align:center;margin-bottom:14px">
+        <span style="font-size:13.5px;font-weight:800;color:var(--text-dim)">🔍 Datos Curiosos | Aprende al Volante</span>
+      </div>
+      <div class="aprende-marquee-container" id="onboardMarqueeContainer"
+           onmouseenter="pauseMarquee('onboardAprendeTrack')" onmouseleave="resumeMarqueeIfNotManual('onboardAprendeTrack')"
+           ontouchstart="pauseMarquee('onboardAprendeTrack')" ontouchend="resumeMarqueeIfNotManual('onboardAprendeTrack')">
+        <div class="aprende-track" id="onboardAprendeTrack"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function handleBrandChange(brand){
+  const modelSelect = document.getElementById('ob_model');
+  const yearSelect = document.getElementById('ob_year');
+  const preview = document.getElementById('ob_preview');
+  const carMedia = document.getElementById('onboardCarMedia');
+  if(preview) preview.style.display = 'none';
+  if(carMedia){
+    if(brand === 'Personalizado') carMedia.innerHTML = getCarMediaHTML({brand:'Personalizado', model:'Otro vehículo'});
+    else carMedia.innerHTML = CAR_SVGS.sedan;
+  }
+  if(!brand || !CATALOG[brand]){
+    modelSelect.innerHTML = '<option value="">— Primero elige la marca —</option>';
+    modelSelect.disabled = true;
+    yearSelect.innerHTML = '<option value="">— Primero elige el modelo —</option>';
+    yearSelect.disabled = true;
+    return;
+  }
+  modelSelect.disabled = false;
+  modelSelect.innerHTML = '<option value="">— Selecciona el modelo —</option>' +
+    Object.keys(CATALOG[brand]).map(m => `<option value="${m}">${m}</option>`).join('');
+  yearSelect.innerHTML = '<option value="">— Primero elige el modelo —</option>';
+  yearSelect.disabled = true;
+}
+
+function handleModelChange(model){
+  const brand = document.getElementById('ob_brand')?.value;
+  const yearSelect = document.getElementById('ob_year');
+  const preview = document.getElementById('ob_preview');
+  const carMedia = document.getElementById('onboardCarMedia');
+  if(carMedia && brand && model){
+    carMedia.innerHTML = getCarMediaHTML({brand, model});
+  }
+  if(!brand || !model || !CATALOG[brand]?.[model]){
+    yearSelect.innerHTML = '<option value="">— Primero elige el modelo —</option>';
+    yearSelect.disabled = true;
+    if(preview) preview.style.display = 'none';
+    return;
+  }
+  const sp = CATALOG[brand][model];
+  yearSelect.disabled = false;
+  yearSelect.innerHTML = '<option value="">— Selecciona el año —</option>' +
+    sp.years.slice().reverse().map(y => `<option value="${y}">${y}</option>`).join('');
+
+  if(preview){
+    preview.style.display = 'block';
+    preview.innerHTML = `
+      <b style="color:var(--accent);font-size:12.5px">⚡ Datos de fábrica precargados:</b>
+      <div style="font-size:12.5px;margin-top:6px;line-height:1.6;color:var(--text-muted)">
+        • 🛢️ Aceite recomendado: <b style="color:var(--text-main)">${sp.oil}</b> (c/${fmt(sp.oilInt)} km)<br>
+        • 🛞 Llantas en frío: <b style="color:var(--text-main)">${sp.psi} PSI</b> &nbsp;|&nbsp; ⛽ Combustible: <b style="color:var(--text-main)">${sp.fuel}</b><br>
+        • 🔋 Batería: <b style="color:var(--text-main)">${sp.bat}</b> &nbsp;|&nbsp; Motor: <b style="color:var(--text-main)">${sp.eng}</b>
+      </div>
+    `;
+  }
+}
+
+function handleOnboardSubmit(e){
+  e.preventDefault();
+  const b = document.getElementById('ob_brand')?.value;
+  const m = document.getElementById('ob_model')?.value;
+  const y = parseInt(document.getElementById('ob_year')?.value, 10);
+  const odo = parseInt(document.getElementById('ob_odo')?.value, 10);
+  if(!b || !m || isNaN(y) || isNaN(odo)){
+    showToast('Por favor completa todos los campos correctamente.', false);
+    return;
+  }
+  vehicle = { brand: b, model: m, year: y, odometer: odo };
+  DB.set('vehicle', vehicle);
+  activeTab = 'dashboard';
+  showToast(`¡Vehículo ${b} ${m} configurado con éxito!`);
+  renderApp();
+}
+
+/* ==========================================================================
+   MAIN APP SHELL
+   ========================================================================== */
+function mainAppHTML(){
+  const sp = getVehicleSpecs();
+  const curKm = getCurrentOdometer();
+  const oil = getOilStatus();
+  const fuelStats = getFuelStats();
+
+  const tabs = [
+    { id:'dashboard', icon:'🏠', label:'Inicio' },
+    { id:'fuel', icon:'⛽', label:'Combustible' },
+    { id:'services', icon:'🔧', label:'Bitácora' },
+    { id:'specs', icon:'📋', label:'Ficha Técnica' }
+  ];
+
+  return `
+  <!-- TOP HEADER (TWITTER / X STYLE) -->
+  <header class="top-header">
+    <div class="container">
+      <div class="header-grid">
+        <!-- Zone 1: Car Visual -->
+        <div class="car-image-container header-car">
+          ${getCarMediaHTML(vehicle)}
+        </div>
+
+        <!-- Zone 2: Car Identity (Name + Year + Key Specs) -->
+        <div class="header-identity">
+          <div class="header-title-row">
+            <h1 class="header-car-name">${vehicle.brand} ${vehicle.model}</h1>
+            <span class="badge badge-blue header-year-badge">${vehicle.year}</span>
+          </div>
+          <div class="muted header-specs-line">
+            ${sp.eng} • ${sp.oil}
+          </div>
+        </div>
+
+        <!-- Zone 3: Quick Controls (Settings + Theme) -->
+        <div class="header-controls">
+          <button class="btn btn-secondary btn-icon" onclick="openVehicleEditModal()" title="Configuración de mi auto">
+            ⚙️
+          </button>
+          <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Cambiar tema claro/oscuro">
+            <span id="themeIcon">${getTheme()==='dark'?'☀️':'🌙'}</span>
+          </button>
+        </div>
+
+        <!-- Zone 4: Odometer Pill -->
+        <div class="card-sub odo-box header-odo" onclick="openOdometerModal()" title="Ajustar odómetro">
+          <span class="dim odo-label">📏 ODÓMETRO</span>
+          <div class="odo-value">${fmt(curKm)} <span class="odo-unit">km</span> <span class="odo-edit-hint">✏️</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- DESKTOP TOP TABS NAVIGATION -->
+    <nav class="desktop-nav">
+      ${tabs.map(t => `
+        <button class="desktop-nav-btn ${activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">
+          <span>${t.icon}</span>
+          <span>${t.label}</span>
+        </button>
+      `).join('')}
+    </nav>
+
+    <!-- ACTIVE TAB CONTENT -->
+    <main id="tab-viewport">
+      ${activeTab === 'dashboard' ? renderDashboardTab(oil, fuelStats, sp, curKm) : ''}
+      ${activeTab === 'fuel' ? renderFuelTab(fuelStats, curKm) : ''}
+      ${activeTab === 'services' ? renderServicesTab(sp, curKm) : ''}
+      ${activeTab === 'specs' ? renderSpecsTab(sp) : ''}
+    </main>
+
+    <!-- BOTTOM APRENDE SECTION -->
+    <section class="aprende-footer-section" id="aprende-footer-section">
+      <div class="aprende-bar-header">
+        <div>
+          <div class="row" style="gap:8px">
+            <span class="pulse-live"></span>
+            <h2 style="font-size:1.15rem;font-weight:800;margin:0">
+              🔍 Datos Curiosos | Aprende al Volante
+            </h2>
+          </div>
+          <p class="muted" style="margin-top:4px;font-size:12.5px">
+            Consejos y datos verificados para cuidar tu vehículo, ahorrar combustible y evitar engaños.
+          </p>
+        </div>
+        <div class="row" style="gap:6px">
+          <button class="btn btn-secondary btn-sm" onclick="scrollAprende(-340)" title="Anterior">⬅️</button>
+          <button class="btn btn-secondary btn-sm" id="btnMarqueeToggle" onclick="toggleMarqueePause()" title="Pausar/Reanudar">
+            <span id="marqueeStateIcon">⏸️</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="scrollAprende(340)" title="Siguiente">➡️</button>
+          <button class="btn btn-secondary btn-sm" onclick="shuffleAprendeCards()" title="Mezclar">🎲</button>
+        </div>
+      </div>
+
+      <div class="aprende-marquee-container" id="marqueeContainer"
+           onmouseenter="pauseMarquee()" onmouseleave="resumeMarqueeIfNotManual()"
+           ontouchstart="pauseMarquee()" ontouchend="resumeMarqueeIfNotManual()">
+        <div class="aprende-track" id="aprendeTrack"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MOBILE BOTTOM BAR (BANKING / APP STYLE) -->
+  <nav class="bottom-nav">
+    ${tabs.map(t => `
+      <button class="nav-item ${activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">
+        <span class="nav-icon">${t.icon}</span>
+        <span>${t.label}</span>
+      </button>
+    `).join('')}
+  </nav>`;
+}
+
+function switchTab(tabId){
+  activeTab = tabId;
+  renderApp();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* ==========================================================================
+   TAB: DASHBOARD (UNIFIED WITH OIL CALCULATOR)
+   ========================================================================== */
+function renderDashboardTab(oil, fuelStats, sp, curKm){
+  const isExpired = oil.remaining <= 0;
+  const statusStyles = {
+    green:  { bg:'var(--green-soft)', border:'var(--green-soft-border)', text:'var(--green-text)', label:'🟢 AL DÍA CON EL ACEITE', barColor:'var(--green)' },
+    yellow: { bg:'var(--yellow-soft)', border:'var(--yellow-soft-border)', text:'var(--yellow-text)', label:'🟡 PRÓXIMO CAMBIO NECESARIO', barColor:'var(--yellow)' },
+    red:    { bg:'var(--red-soft)',    border:'var(--red-soft-border)',    text:'var(--red-text)',    label:'🔴 ¡CAMBIO DE ACEITE URGENTE!', barColor:'var(--red)' }
+  }[oil.status];
+
+  return `
+  <!-- QUICK ACTION BUTTONS (DIRECTLY BELOW SECTION BAR) -->
+  <div class="qa-section" style="margin-bottom:16px">
+    <span class="label">Acciones Rápidas</span>
+    <div class="grid2 quick-actions-grid">
+      <button class="action-card quick-action-card" onclick="openFuelModal()">
+        <div class="row qa-row">
+          <span class="qa-icon" style="background:var(--accent-soft);border:1px solid var(--accent-soft-border)">⛽</span>
+          <div class="qa-text">
+            <b class="qa-title">Cargar Gasolina</b>
+            <span class="muted qa-sub">Registra litros, costo y odómetro</span>
+          </div>
+        </div>
+      </button>
+      <button class="action-card quick-action-card" onclick="openServiceModal()">
+        <div class="row qa-row">
+          <span class="qa-icon" style="background:var(--green-soft);border:1px solid var(--green-soft-border)">🔧</span>
+          <div class="qa-text">
+            <b class="qa-title">Registrar Servicio</b>
+            <span class="muted qa-sub">Aceite, frenos, filtros, llantas…</span>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- STATUS ALERT HERO (AVISO DEL ACEITE) -->
+  <div class="card status-pill" style="background:${statusStyles.bg};border:1.5px solid ${statusStyles.border};margin-bottom:16px">
+    <div style="flex:1;min-width:230px">
+      <div style="font-weight:800;font-size:13.5px;color:${statusStyles.text};letter-spacing:0.04em;margin-bottom:5px">
+        ${statusStyles.label}
+      </div>
+      <div style="font-size:16px;color:var(--text-main);line-height:1.45;margin-bottom:5px">
+        ${isExpired
+          ? `Llevas <b style="color:var(--red);font-size:18px">${fmt(Math.abs(oil.remaining))} km</b> recorridos de más sin cambiar aceite.`
+          : `Te faltan <b style="color:var(--accent);font-size:19px">${fmt(oil.remaining)} km</b> para tu siguiente cambio de aceite.`
+        }
+      </div>
+      <div class="muted" style="font-size:13px">
+        ${oil.lastDate ? `Último cambio registrado: <b>${fmtDate(oil.lastDate)}</b> a los <b>${fmt(oil.lastKm)} km</b>.` : `Calculado desde km base (${fmt(oil.lastKm)} km). Próximo cambio: <b>${fmt(oil.nextKm)} km</b>.`}
+      </div>
+    </div>
+  </div>
+
+  <!-- OIL HEALTH GAUGE -->
+  <div class="card" style="margin-bottom:16px">
+    <div class="flex-between" style="margin-bottom:10px">
+      <div>
+        <span class="label" style="margin:0">Vida Útil del Aceite Actual</span>
+        <b style="font-size:14px;color:var(--text-main)">${sp.oil}</b>
+      </div>
+      <div style="text-align:right">
+        <span class="metric-huge" style="color:${statusStyles.text}">${(oil.pct * 100).toFixed(0)}%</span>
+        <span class="dim" style="display:block;font-size:12px">desgaste consumido</span>
+      </div>
+    </div>
+    <div class="meter-wrap">
+      <div class="meter-bar" style="width:${Math.min(oil.pct * 100, 100)}%;background:${statusStyles.barColor}"></div>
+    </div>
+    <div class="flex-between" style="font-size:13px;color:var(--text-muted);margin-top:8px">
+      <span><b>${fmt(oil.done)} km</b> recorridos desde último cambio</span>
+      <span>Intervalo de fábrica: <b>${fmt(oil.oilInt)} km</b></span>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE DAILY KM SLIDER -->
+  <div class="card-sub" style="margin-bottom:16px;border-radius:var(--radius-lg)">
+    <div class="flex-between" style="margin-bottom:8px">
+      <label class="field-label" style="margin:0;font-size:13.5px">¿Cuántos kilómetros manejas al día aproximadamente?</label>
+      <span class="badge badge-blue" id="dailyKmDisplay" style="font-size:13px;padding:5px 14px">${DB.get('dailyKm', 30)} km/día</span>
+    </div>
+    <input type="range" id="dailyKmRange" min="5" max="150" step="5" value="${DB.get('dailyKm', 30)}" oninput="updateOilCalculatorEstimates()" style="margin:10px 0"/>
+    <div class="flex-between dim" style="font-size:12px">
+      <span>Uso ligero (10 km/d)</span>
+      <span>Uso regular (30–50 km/d)</span>
+      <span>Uso intensivo (100+ km/d)</span>
+    </div>
+  </div>
+
+  <!-- DATE ESTIMATION RESULT CARD (WITH SYNCED GOOGLE CALENDAR REMINDER) -->
+  <div id="calcEstimatesBox" class="card" style="margin-bottom:16px">
+    <!-- Populated by JS -->
+  </div>
+
+  <!-- OIL SPECS TRIO -->
+  <div class="grid3" style="margin-bottom:16px">
+    <div class="card-sub">
+      <span class="dim" style="font-size:12px">Aceite Recomendado</span>
+      <div style="font-weight:800;font-size:15px;color:var(--accent);margin-top:2px">${sp.oil}</div>
+      <span class="muted" style="font-size:12.5px">Capacidad: ~<b>${sp.oilCap} Litros</b></span>
+    </div>
+    <div class="card-sub">
+      <span class="dim" style="font-size:12px">Intervalo de Fábrica</span>
+      <div style="font-weight:800;font-size:15px;color:var(--green-text);margin-top:2px">Cada ${fmt(sp.oilInt)} km</div>
+      <span class="muted" style="font-size:12.5px">O máximo c/6–12 meses</span>
+    </div>
+    <div class="card-sub">
+      <span class="dim" style="font-size:12px">Kilómetros Restantes</span>
+      <div class="metric-huge" style="font-size:19px;color:${oil.remaining > 0 ? 'var(--accent)' : 'var(--red)'};margin-top:2px">
+        ${oil.remaining > 0 ? fmt(oil.remaining) + ' km' : 'VENCIDO (-' + fmt(Math.abs(oil.remaining)) + ' km)'}
+      </div>
+      <span class="muted" style="font-size:12.5px">Próximo: <b>${fmt(oil.nextKm)} km</b></span>
+    </div>
+  </div>
+
+  <!-- FUEL STATS GLANCE -->
+  <span class="label">Rendimiento de Gasolina</span>
+  ${fuelStats ? `
+    <div class="grid3" style="margin-bottom:16px">
+      <div class="card-sub" style="text-align:center">
+        <div class="metric-huge" style="color:var(--accent);font-size:24px">${fuelStats.kmL} <span style="font-size:13px;color:var(--text-dim)">km/L</span></div>
+        <div class="muted" style="margin-top:4px;font-size:12.5px">Rendimiento promedio</div>
+      </div>
+      <div class="card-sub" style="text-align:center">
+        <div class="metric-huge" style="color:var(--green-text);font-size:24px">$${fuelStats.costKm} <span style="font-size:13px;color:var(--text-dim)">/km</span></div>
+        <div class="muted" style="margin-top:4px;font-size:12.5px">Costo por kilómetro</div>
+      </div>
+      <div class="card-sub" style="text-align:center">
+        <div class="metric-huge" style="color:var(--yellow-text);font-size:24px">$${fmt(fuelStats.totalSpent)}</div>
+        <div class="muted" style="margin-top:4px;font-size:12.5px">Gasto total acumulado</div>
+      </div>
+    </div>
+  ` : `
+    <div class="card-sub" style="margin-bottom:16px;text-align:center;padding:22px;border-radius:var(--radius-lg)">
+      <p class="muted" style="font-size:13px">Registra al menos 2 cargas de gasolina para calcular tu rendimiento real.</p>
+      <button class="btn btn-secondary btn-sm" style="margin-top:10px" onclick="openFuelModal()">+ Registrar primera carga</button>
+    </div>
+  `}
+
+  <!-- COST ESTIMATOR -->
+  <span class="label">Presupuesto Estimado — Cambio de Aceite</span>
+  <div class="grid3" style="margin-bottom:16px">
+    <div class="card-sub">
+      <span class="dim">Aceite Sintético (~5L)</span>
+      <div style="font-weight:800;font-size:14px;color:var(--text-main)">$750 – $1,100 MXN</div>
+      <span class="muted" style="font-size:11px">Mobil 1, Castrol, Motul</span>
+    </div>
+    <div class="card-sub">
+      <span class="dim">Filtro de Aceite OEM</span>
+      <div style="font-weight:800;font-size:14px;color:var(--text-main)">$120 – $250 MXN</div>
+      <span class="muted" style="font-size:11px">Bosch, Fram, Gonher</span>
+    </div>
+    <div class="card-sub">
+      <span class="dim">Mano de Obra en Taller</span>
+      <div style="font-weight:800;font-size:14px;color:var(--text-main)">$250 – $450 MXN</div>
+      <span class="muted" style="font-size:11px">Taller o centro lubricante</span>
+    </div>
+  </div>
+
+  <!-- RECENT ACTIVITY LOG -->
+  <span class="label">Últimas Actividades Registradas</span>
+  <div class="card table-wrap" style="padding:0;overflow:hidden;margin-bottom:16px">
+    ${renderRecentTable()}
+  </div>
+
+  <!-- CTA ACTION BUTTONS -->
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="openServiceModal('oil')">
+      🛢️ Registrar Cambio de Aceite
+    </button>
+    <button class="btn btn-secondary" onclick="openOdometerModal()">
+      📏 Ajustar Odómetro
+    </button>
+  </div>`;
+}
+
+function renderRecentTable(){
+  const all = [
+    ...log.map(e => ({...e, _kind:'svc'})),
+    ...fuels.filter(f => Number(f.liters) > 0.5).map(e => ({...e, _kind:'fuel'}))
+  ].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0, 7);
+
+  if(!all.length){
+    return `<div style="text-align:center;padding:28px;color:var(--text-dim)">
+      Aún no hay registros en la bitácora. Comienza cargando gasolina o registrando un servicio.
+    </div>`;
+  }
+
+  return `
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Concepto</th>
+        <th>Odómetro</th>
+        <th>Costo</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${all.map(item => `
+        <tr>
+          <td class="mono" style="white-space:nowrap"><b>${fmtDate(item.date)}</b></td>
+          <td>${item._kind === 'fuel' ? '⛽ Gasolina (' + item.liters + ' L)' : svcLabel(item.type)}</td>
+          <td class="mono"><b>${fmt(item.km)} km</b></td>
+          <td style="font-weight:700;color:var(--green-text)">${item._kind === 'fuel' ? fmtMoney(item.liters * item.ppl) : (item.cost ? fmtMoney(item.cost) : '—')}</td>
+        </tr>
+      `).join('')}
+    </tbody>
+  </table>`;
+}
+
+function updateOilCalculatorEstimates(){
+  const range = document.getElementById('dailyKmRange');
+  const disp = document.getElementById('dailyKmDisplay');
+  const box = document.getElementById('calcEstimatesBox');
+  if(!range || !box) return;
+
+  const dailyKm = parseInt(range.value, 10);
+  DB.set('dailyKm', dailyKm);
+  if(disp) disp.textContent = dailyKm + ' km/día';
+
+  const oil = getOilStatus();
+  const sp = getVehicleSpecs();
+  const rem = oil.remaining;
+
+  if(rem <= 0){
+    const urgentCalURL = calURL(
+      `Cambio de Aceite URGENTE – ${vehicle.brand} ${vehicle.model}`,
+      today(),
+      `Cambio de aceite vencido por ${fmt(Math.abs(rem))} km. Aceite recomendado: ${sp.oil} (~${sp.oilCap} L).`
+    );
+    box.innerHTML = `
+      <div class="flex-between" style="align-items:center;gap:14px">
+        <div class="row" style="align-items:flex-start;gap:12px;flex:1;min-width:220px">
+          <span style="font-size:32px">🚨</span>
+          <div>
+            <b style="font-size:15px;color:var(--red)">¡Tu cambio de aceite ya está vencido por ${fmt(Math.abs(rem))} km!</b>
+            <p class="muted" style="font-size:13px;margin-top:4px">
+              El aceite ya perdió su capacidad protectora. Te recomendamos acudir a tu centro de servicio esta misma semana.
+            </p>
+          </div>
+        </div>
+        <a href="${urgentCalURL}" target="_blank" class="btn btn-secondary btn-sm" style="text-decoration:none;flex-shrink:0">
+          📅 Recordatorio
+        </a>
+      </div>
+    `;
+    return;
+  }
+
+  const daysLeft = Math.round(rem / dailyKm);
+  const targetDate = new Date();
+  targetDate.setDate(targetDate.getDate() + daysLeft);
+  const formattedDate = targetDate.toLocaleDateString('es-MX', {day:'numeric', month:'long', year:'numeric'});
+  const yyyy = targetDate.getFullYear();
+  const mm = String(targetDate.getMonth() + 1).padStart(2, '0');
+  const dd = String(targetDate.getDate()).padStart(2, '0');
+  const isoDate = `${yyyy}-${mm}-${dd}`;
+  const reminderURL = calURL(
+    `Cambio de Aceite – ${vehicle.brand} ${vehicle.model}`,
+    isoDate,
+    `Cambio de aceite estimado (${dailyKm} km/día aprox.). Aceite recomendado: ${sp.oil} (~${sp.oilCap} L) al llegar a ${fmt(oil.nextKm)} km.`
+  );
+
+  box.innerHTML = `
+    <div class="flex-between" style="align-items:center;gap:14px">
+      <div class="row" style="align-items:flex-start;gap:12px;flex:1;min-width:220px">
+        <span style="font-size:32px">📅</span>
+        <div style="flex:1">
+          <span class="dim" style="font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent)">PRÓXIMA FECHA ESTIMADA</span>
+          <div style="font-size:18px;font-weight:800;color:var(--text-main);margin-top:2px">${formattedDate}</div>
+          <p style="font-size:13px;color:var(--text-muted);margin-top:4px;line-height:1.55">
+            Manejando <b>${dailyKm} km al día</b>, te restan aproximadamente <b>${daysLeft} días</b> de vida útil en tu aceite actual
+            (faltan <b>${fmt(rem)} km</b> para alcanzar los <b>${fmt(oil.nextKm)} km</b>).
+          </p>
+        </div>
+      </div>
+      <a href="${reminderURL}" target="_blank" class="btn btn-secondary btn-sm" style="text-decoration:none;flex-shrink:0" title="Agendar el ${formattedDate} en Google Calendar">
+        📅 Recordatorio
+      </a>
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   TAB: FUEL
+   ========================================================================== */
+function renderFuelTab(fuelStats, curKm){
+  const sorted = fuels.filter(f => Number(f.liters) > 0.5).sort((a,b) => new Date(b.date) - new Date(a.date));
+
+  return `
+  <div class="card" style="margin-bottom:16px">
+    <div class="flex-between" style="margin-bottom:16px">
+      <div>
+        <h2>⛽ Historial de Gasolina y Rendimiento</h2>
+        <p class="muted" style="font-size:13.5px">Calcula tu costo por km y rendimiento real tanque a tanque.</p>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openFuelModal()">
+        + Cargar Gasolina
+      </button>
+    </div>
+
+    ${fuelStats ? `
+      <div class="grid4" style="margin-bottom:18px">
+        <div class="card-sub" style="text-align:center">
+          <div class="metric-huge" style="color:var(--accent);font-size:22px">${fuelStats.kmL}</div>
+          <div class="muted" style="font-size:12.5px">km / Litro</div>
+        </div>
+        <div class="card-sub" style="text-align:center">
+          <div class="metric-huge" style="color:var(--green-text);font-size:22px">$${fuelStats.costKm}</div>
+          <div class="muted" style="font-size:12.5px">Costo por km</div>
+        </div>
+        <div class="card-sub" style="text-align:center">
+          <div class="metric-huge" style="color:var(--yellow-text);font-size:22px">${fuelStats.totalL} L</div>
+          <div class="muted" style="font-size:12.5px">Litros cargados</div>
+        </div>
+        <div class="card-sub" style="text-align:center">
+          <div class="metric-huge" style="color:var(--purple);font-size:22px">$${fmt(fuelStats.totalSpent)}</div>
+          <div class="muted" style="font-size:12.5px">Gasto total</div>
+        </div>
+      </div>
+    ` : ''}
+
+    <div class="table-wrap">
+      ${!sorted.length ? `
+        <div style="text-align:center;padding:28px;color:var(--text-dim)">
+          No hay cargas registradas aún. Presiona <b>+ Cargar Gasolina</b> para empezar.
+        </div>
+      ` : `
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Odómetro</th>
+              <th>Litros</th>
+              <th>Precio/L</th>
+              <th>Total</th>
+              <th>Rendimiento</th>
+              <th>Estación</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${sorted.map((f, i) => {
+              const prev = sorted.slice(i + 1).find(x => x.km < f.km);
+              const kmL = prev ? ((f.km - prev.km) / f.liters).toFixed(1) + ' km/L' : '—';
+              return `
+                <tr>
+                  <td class="mono" style="white-space:nowrap"><b>${fmtDate(f.date)}</b></td>
+                  <td class="mono"><b>${fmt(f.km)} km</b></td>
+                  <td class="mono">${f.liters} L</td>
+                  <td class="mono">$${Number(f.ppl).toFixed(2)}</td>
+                  <td class="mono" style="font-weight:800;color:var(--green-text)">${fmtMoney(f.liters * f.ppl)}</td>
+                  <td><span class="badge ${kmL !== '—' ? 'badge-green' : 'badge-blue'}">${kmL}</span></td>
+                  <td class="muted">${f.gasStation || '—'}</td>
+                  <td>
+                    <button class="btn btn-danger btn-sm" onclick="deleteFuel('${f.id}')" title="Eliminar carga">✕</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `}
+    </div>
+  </div>`;
+}
+
+/* ==========================================================================
+   TAB: SERVICES (BITÁCORA)
+   ========================================================================== */
+function renderServicesTab(sp, curKm){
+  const types = ['oil','brakes','filters','tires','battery','ac','spark','coolant','other'];
+  const sorted = [...log].sort((a,b) => new Date(b.date) - new Date(a.date));
+
+  return `
+  <div class="card" style="margin-bottom:16px">
+    <div class="flex-between" style="margin-bottom:16px">
+      <div>
+        <h2>🔧 Bitácora de Mantenimiento y Servicios</h2>
+        <p class="muted" style="font-size:13.5px">Control detallado de cada servicio realizado con odómetro y costo.</p>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openServiceModal()">
+        + Registrar Servicio
+      </button>
+    </div>
+
+    <span class="label">Último Servicio por Categoría</span>
+    <div class="grid3" style="margin-bottom:18px">
+      ${types.map(t => {
+        const last = log.filter(e => e.type === t).sort((a,b) => b.km - a.km)[0];
+        return `
+          <div class="card-sub">
+            <div style="font-weight:800;color:var(--text-main);margin-bottom:3px;font-size:14px">${svcLabel(t)}</div>
+            <div class="muted" style="font-size:12.5px">${last ? fmtDate(last.date) + ' (' + fmt(last.km) + ' km)' : 'Sin registros'}</div>
+            ${last?.cost ? `<div class="mono" style="color:var(--green-text);font-weight:700;font-size:12.5px;margin-top:2px">${fmtMoney(last.cost)}</div>` : ''}
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <span class="label">Historial Completo</span>
+    <div class="table-wrap">
+      ${!sorted.length ? `
+        <div style="text-align:center;padding:28px;color:var(--text-dim)">
+          No hay servicios registrados aún. Presiona <b>+ Registrar Servicio</b> para agregar uno.
+        </div>
+      ` : `
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Servicio</th>
+              <th>Odómetro</th>
+              <th>Costo</th>
+              <th>Notas / Taller</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${sorted.map(e => `
+              <tr>
+                <td class="mono" style="white-space:nowrap"><b>${fmtDate(e.date)}</b></td>
+                <td><b>${svcLabel(e.type)}</b></td>
+                <td class="mono"><b>${fmt(e.km)} km</b></td>
+                <td class="mono" style="color:var(--green-text);font-weight:700">${e.cost ? fmtMoney(e.cost) : '—'}</td>
+                <td class="muted">${e.notes || '—'}</td>
+                <td>
+                  <button class="btn btn-danger btn-sm" onclick="deleteService('${e.id}')" title="Eliminar servicio">✕</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `}
+    </div>
+  </div>`;
+}
+
+/* ==========================================================================
+   TAB: SPECS
+   ========================================================================== */
+function renderSpecsTab(sp){
+  return `
+  <div class="card" style="margin-bottom:16px">
+    <h2>📋 Ficha Técnica y Especificaciones de Fábrica</h2>
+    <p class="muted" style="margin-bottom:16px;font-size:13.5px">Valores recomendados de fábrica para tu <b>${vehicle.brand} ${vehicle.model} (${vehicle.year})</b>.</p>
+
+    <div class="grid2" style="margin-bottom:18px">
+      <div class="card-sub">
+        <span class="dim" style="font-size:12px">🛢️ Aceite de Motor Recomendado</span>
+        <div style="font-weight:800;font-size:16px;color:var(--accent);margin-top:2px">${sp.oil}</div>
+        <span class="muted" style="font-size:13px">Intervalo: c/<b>${fmt(sp.oilInt)} km</b> &nbsp;|&nbsp; Capacidad: ~<b>${sp.oilCap} Litros</b></span>
+      </div>
+      <div class="card-sub">
+        <span class="dim" style="font-size:12px">🛞 Presión de Llantas en Frío</span>
+        <div style="font-weight:800;font-size:16px;color:var(--green-text);margin-top:2px">${sp.psi} PSI</div>
+        <span class="muted" style="font-size:13px">Medir siempre por las mañanas antes de rodar</span>
+      </div>
+      <div class="card-sub">
+        <span class="dim" style="font-size:12px">🔋 Batería y Sistema Eléctrico</span>
+        <div style="font-weight:800;font-size:16px;color:var(--yellow-text);margin-top:2px">${sp.bat}</div>
+        <span class="muted" style="font-size:13px">Vida útil promedio: 3 a 5 años</span>
+      </div>
+      <div class="card-sub">
+        <span class="dim" style="font-size:12px">⛽ Combustible y Capacidad de Tanque</span>
+        <div style="font-weight:800;font-size:16px;color:var(--purple);margin-top:2px">${sp.fuel}</div>
+        <span class="muted" style="font-size:13px">Motor: <b>${sp.eng}</b> &nbsp;|&nbsp; Tanque: ~<b>${sp.tank} Litros</b></span>
+      </div>
+    </div>
+
+    <span class="label">Guía de Intervalos de Mantenimiento Preventivo</span>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Servicio</th>
+            <th>Intervalo Kilometraje</th>
+            <th>Frecuencia Temporal</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${[
+            ['🛢️ Cambio de Aceite y Filtro', `Cada ${fmt(sp.oilInt)} km`, 'Máximo cada 6 a 12 meses'],
+            ['🌬️ Filtro de Aire de Motor', '15,000 – 20,000 km', 'Cada año'],
+            ['🌬️ Filtro de Cabina (A/C)', '15,000 – 20,000 km', 'Cada año'],
+            ['🛞 Rotación y Balanceo de Llantas', '10,000 km', 'Cada 6 meses'],
+            ['🛑 Revisión de Balatas y Discos', '15,000 – 20,000 km', 'Cada año'],
+            ['🛑 Cambio de Líquido de Frenos', '40,000 km', 'Obligatorio cada 2 años'],
+            ['⚡ Bujías de Encendido (Iridio)', '60,000 – 100,000 km', 'Cada 3 a 5 años'],
+            ['💧 Anticongelante / Refrigerante', '50,000 km', 'Cada 2 a 3 años'],
+            ['🔋 Inspección de Batería y Terminales', 'Al encender', 'Anual desde el 3er año']
+          ].map(([s,km,f]) => `
+            <tr>
+              <td><b>${s}</b></td>
+              <td class="mono"><b>${km}</b></td>
+              <td class="muted">${f}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+/* ==========================================================================
+   APRENDE MARQUEE
+   ========================================================================== */
+function renderBottomAprende(){
+  const trackIds = ['aprendeTrack', 'onboardAprendeTrack'];
+  const doubleList = [...currentAprendeList, ...currentAprendeList];
+  const html = doubleList.map(card => `
+    <div class="aprende-card" onclick="openAprendeDetailModal('${encodeURIComponent(card.title)}')">
+      <div class="aprende-card-top">
+        <div class="source-badge" title="${card.sourceFull}">
+          <span>${card.sourceIcon}</span>
+          <span>${card.source}</span>
+        </div>
+        <span class="dim" style="font-weight:800">${card.cat}</span>
+      </div>
+      <div class="aprende-card-title">${card.title}</div>
+      <div class="aprende-card-desc">${card.desc}</div>
+      <div class="aprende-card-tip">
+        <span>💡</span> <span>${card.tip}</span>
+      </div>
+      <div class="aprende-card-footer-hint">👆 Toca para leer más</div>
+    </div>
+  `).join('');
+
+  trackIds.forEach(id => {
+    const track = document.getElementById(id);
+    if(track) track.innerHTML = html;
+  });
+}
+
+function pauseMarquee(trackId){
+  const track = document.getElementById(trackId || 'aprendeTrack');
+  if(track) track.classList.add('paused');
+}
+
+function resumeMarqueeIfNotManual(trackId){
+  if(isMarqueePaused) return;
+  const track = document.getElementById(trackId || 'aprendeTrack');
+  if(track) track.classList.remove('paused');
+}
+
+let manualOffset = 0;
+function toggleMarqueePause(){
+  isMarqueePaused = !isMarqueePaused;
+  const track = document.getElementById('aprendeTrack');
+  const icon = document.getElementById('marqueeStateIcon');
+  if(!track) return;
+  if(isMarqueePaused){
+    track.classList.add('paused');
+    if(icon) icon.textContent = '▶️';
+  } else {
+    track.style.animation = '';
+    track.style.transition = '';
+    track.style.transform = '';
+    track.classList.remove('paused');
+    if(icon) icon.textContent = '⏸️';
+  }
+}
+
+function scrollAprende(amount){
+  const track = document.getElementById('aprendeTrack');
+  if(!track) return;
+  isMarqueePaused = true;
+  const icon = document.getElementById('marqueeStateIcon');
+  if(icon) icon.textContent = '▶️';
+
+  const style = window.getComputedStyle(track);
+  const matrix = new DOMMatrixReadOnly(style.transform);
+  const currentX = matrix.m41 || 0;
+
+  manualOffset = currentX - amount;
+  const halfWidth = track.scrollWidth / 2 || 2000;
+  if(manualOffset < -halfWidth) manualOffset = 0;
+  if(manualOffset > 0) manualOffset = -halfWidth;
+
+  track.style.animation = 'none';
+  track.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+  track.style.transform = `translateX(${manualOffset}px)`;
+}
+
+function shuffleAprendeCards(){
+  currentAprendeList.sort(() => Math.random() - 0.5);
+  renderBottomAprende();
+  showToast('🎲 Tarjetas mezcladas.');
+}
+
+/* ==========================================================================
+   MODAL HANDLERS
+   ========================================================================== */
+function closeModal(id){
+  const el = document.getElementById(id);
+  if(el){
+    el.classList.remove('active');
+    setTimeout(() => el.remove(), 220);
+  }
+}
+
+window.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape'){
+    const openModals = document.querySelectorAll('.modal-overlay.active');
+    openModals.forEach(m => closeModal(m.id));
+  }
+});
+
+/* Modal: Odómetro */
+function openOdometerModal(){
+  const curKm = getCurrentOdometer();
+  const modalHTML = `
+  <div id="m_odo" class="modal-overlay" onclick="if(event.target.id==='m_odo') closeModal('m_odo')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>📏 Actualizar Odómetro</h2>
+        <button class="btn btn-secondary btn-icon" onclick="closeModal('m_odo')" type="button">✕</button>
+      </div>
+      <form onsubmit="handleSaveOdometer(event)">
+        <div class="modal-body">
+          <p class="muted" style="margin-bottom:14px;font-size:13px">
+            Ingresa la lectura actual del odómetro de tu <b>${vehicle.brand} ${vehicle.model}</b>.
+          </p>
+          <div style="margin-bottom:12px">
+            <label class="field-label">Kilometraje actual (km)</label>
+            <input type="number" id="inp_new_odo" value="${curKm}" min="0" max="999999" required/>
+            <span class="dim">Último registrado: <b>${fmt(curKm)} km</b>.</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary" style="flex:1">Guardar</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('m_odo')">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+  document.getElementById('modalContainer').innerHTML = modalHTML;
+  setTimeout(() => document.getElementById('m_odo')?.classList.add('active'), 10);
+  setTimeout(() => document.getElementById('inp_new_odo')?.focus(), 50);
+}
+
+function handleSaveOdometer(e){
+  e.preventDefault();
+  const val = parseInt(document.getElementById('inp_new_odo')?.value, 10);
+  if(isNaN(val) || val < 0){ showToast('Ingresa un kilometraje válido.', false); return; }
+  vehicle.odometer = val;
+  DB.set('vehicle', vehicle);
+  closeModal('m_odo');
+  showToast(`Odómetro actualizado a ${fmt(val)} km.`);
+  renderApp();
+}
+
+/* Modal: Edit Car */
+function openVehicleEditModal(){
+  const curKm = getCurrentOdometer();
+  const modalHTML = `
+  <div id="m_car" class="modal-overlay" onclick="if(event.target.id==='m_car') closeModal('m_car')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>⚙️ Configuración del Vehículo</h2>
+        <button class="btn btn-secondary btn-icon" onclick="closeModal('m_car')" type="button">✕</button>
+      </div>
+      <form onsubmit="handleSaveVehicleEdit(event)">
+        <div class="modal-body">
+          <div style="margin-bottom:14px">
+            <label class="field-label">Marca</label>
+            <select id="edit_brand" required onchange="handleEditBrandChange(this.value)">
+              ${Object.keys(CATALOG).map(b => `<option value="${b}" ${b === vehicle.brand ? 'selected' : ''}>${b}</option>`).join('')}
+            </select>
+          </div>
+          <div style="margin-bottom:14px">
+            <label class="field-label">Modelo</label>
+            <select id="edit_model" required>
+              ${Object.keys(CATALOG[vehicle.brand] || {}).map(m => `<option value="${m}" ${m === vehicle.model ? 'selected' : ''}>${m}</option>`).join('')}
+            </select>
+          </div>
+          <div style="margin-bottom:14px">
+            <label class="field-label">Año</label>
+            <input type="number" id="edit_year" value="${vehicle.year}" min="1990" max="2026" required/>
+          </div>
+          <div style="margin-bottom:16px">
+            <label class="field-label">Odómetro base (km)</label>
+            <input type="number" id="edit_odo" value="${curKm}" min="0" required/>
+          </div>
+
+          <!-- Custom Photo Upload -->
+          <div class="card-sub" style="border-color:var(--border);padding:14px;margin-bottom:14px;border-radius:var(--radius-md)">
+            <b style="color:var(--accent);font-size:13px;display:block;margin-bottom:4px">📷 Foto del vehículo</b>
+            <p class="dim" style="margin-bottom:10px">Puedes subir una foto recortada en PNG o JPG de tu propio auto:</p>
+            <div class="row" style="gap:8px">
+              <label class="btn btn-secondary btn-sm" style="flex:1;cursor:pointer;margin:0;display:inline-flex;align-items:center;justify-content:center">
+                Subir foto
+                <input type="file" accept="image/*" onchange="handleCustomCarPhotoUpload(event)" style="display:none"/>
+              </label>
+              ${vehicle.customImage ? `
+                <button type="button" class="btn btn-danger btn-sm" onclick="handleRemoveCustomCarPhoto()">Quitar foto</button>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Backup / Restore -->
+          <div class="card-sub" style="border-color:var(--accent-soft-border);background:var(--accent-soft);padding:14px;margin-bottom:14px;border-radius:var(--radius-md)">
+            <b style="color:var(--accent);font-size:13px">💾 Respaldo de Datos</b>
+            <p class="dim" style="margin-top:2px;margin-bottom:10px">Descarga una copia de seguridad o restaura tus datos:</p>
+            <div class="row" style="gap:8px">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportBackupData()" style="flex:1">
+                📥 Descargar
+              </button>
+              <label class="btn btn-secondary btn-sm" style="flex:1;cursor:pointer;margin:0;display:inline-flex;align-items:center;justify-content:center">
+                📤 Restaurar
+                <input type="file" id="file_import_backup" accept=".json" onchange="importBackupData(event)" style="display:none"/>
+              </label>
+            </div>
+          </div>
+
+          <!-- Reset -->
+          <div class="card-sub" style="border-color:var(--red-soft-border);background:var(--red-soft);padding:14px;border-radius:var(--radius-md)">
+            <b style="color:var(--red-text);font-size:13px">Zona de Reinicio</b>
+            <p class="dim" style="margin-top:2px;margin-bottom:8px">Borrar todo y configurar otro auto desde cero:</p>
+            <button type="button" class="btn btn-danger btn-sm" onclick="handleFullReset()">
+              🗑️ Borrar todos los datos
+            </button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary" style="flex:1">Guardar</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('m_car')">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+  document.getElementById('modalContainer').innerHTML = modalHTML;
+  setTimeout(() => document.getElementById('m_car')?.classList.add('active'), 10);
+}
+
+function handleEditBrandChange(brand){
+  const modelSelect = document.getElementById('edit_model');
+  if(!modelSelect || !CATALOG[brand]) return;
+  modelSelect.innerHTML = Object.keys(CATALOG[brand]).map(m => `<option value="${m}">${m}</option>`).join('');
+}
+
+function handleSaveVehicleEdit(e){
+  e.preventDefault();
+  const b = document.getElementById('edit_brand')?.value;
+  const m = document.getElementById('edit_model')?.value;
+  const y = parseInt(document.getElementById('edit_year')?.value, 10);
+  const odo = parseInt(document.getElementById('edit_odo')?.value, 10);
+  if(!b || !m || isNaN(y) || isNaN(odo)){ showToast('Completa los campos.', false); return; }
+  vehicle.brand = b;
+  vehicle.model = m;
+  vehicle.year = y;
+  vehicle.odometer = odo;
+  DB.set('vehicle', vehicle);
+  closeModal('m_car');
+  showToast('Vehículo actualizado exitosamente.');
+  renderApp();
+}
+
+function handleCustomCarPhotoUpload(event){
+  const file = event.target.files?.[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    vehicle.customImage = e.target.result;
+    DB.set('vehicle', vehicle);
+    closeModal('m_car');
+    showToast('¡Foto de auto actualizada!');
+    renderApp();
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleRemoveCustomCarPhoto(){
+  delete vehicle.customImage;
+  DB.set('vehicle', vehicle);
+  closeModal('m_car');
+  showToast('Foto predeterminada restablecida.');
+  renderApp();
+}
+
+function handleFullReset(){
+  if(!confirm('¿Estás seguro de que quieres borrar todos los datos? Esta acción no se puede deshacer.')) return;
+  DB.del('vehicle'); DB.del('log'); DB.del('fuels');
+  vehicle = null; log = []; fuels = [];
+  closeModal('m_car');
+  showToast('Datos reiniciados.');
+  renderApp();
+}
+
+function exportBackupData(){
+  const backup = { version:1, exportDate:new Date().toISOString(), vehicle:DB.get('vehicle',null), log:DB.get('log',[]), fuels:DB.get('fuels',[]) };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `AutoLog_Respaldo_${vehicle ? vehicle.brand + '_' + vehicle.model : 'auto'}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Respaldo descargado.');
+}
+
+function importBackupData(event){
+  const file = event.target.files?.[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const data = JSON.parse(e.target.result);
+      if(!data.vehicle){ showToast('Archivo no válido.', false); return; }
+      vehicle = data.vehicle; log = data.log || []; fuels = data.fuels || [];
+      DB.set('vehicle', vehicle); DB.set('log', log); DB.set('fuels', fuels);
+      closeModal('m_car');
+      showToast('¡Datos restaurados!');
+      renderApp();
+    }catch(err){ showToast('Error al leer el archivo.', false); }
+  };
+  reader.readAsText(file);
+}
+
+/* Modal: Fuel */
+function openFuelModal(){
+  const curKm = getCurrentOdometer();
+  const modalHTML = `
+  <div id="m_fuel" class="modal-overlay" onclick="if(event.target.id==='m_fuel') closeModal('m_fuel')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>⛽ Cargar Gasolina</h2>
+        <button class="btn btn-secondary btn-icon" onclick="closeModal('m_fuel')" type="button">✕</button>
+      </div>
+      <form onsubmit="handleSaveFuel(event)">
+        <div class="modal-body">
+          <div style="margin-bottom:14px">
+            <label class="field-label">Fecha de carga</label>
+            <input type="date" id="f_date" value="${today()}" required/>
+          </div>
+          <div style="margin-bottom:14px">
+            <label class="field-label">Odómetro al cargar (km)</label>
+            <input type="number" id="f_km" value="${curKm}" min="0" required/>
+          </div>
+          <div class="grid2" style="margin-bottom:14px">
+            <div>
+              <label class="field-label">Litros cargados</label>
+              <input type="number" id="f_liters" step="0.01" min="0.5" placeholder="Ej: 35.0" required/>
+            </div>
+            <div>
+              <label class="field-label">Precio por litro ($)</label>
+              <input type="number" id="f_ppl" step="0.01" min="1" placeholder="Ej: 24.50" required/>
+            </div>
+          </div>
+          <div style="margin-bottom:14px">
+            <label class="field-label">Gasolinera (Opcional)</label>
+            <input type="text" id="f_station" placeholder="Ej: Pemex, Shell…"/>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary" style="flex:1">Guardar</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('m_fuel')">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+  document.getElementById('modalContainer').innerHTML = modalHTML;
+  setTimeout(() => document.getElementById('m_fuel')?.classList.add('active'), 10);
+  setTimeout(() => document.getElementById('f_liters')?.focus(), 50);
+}
+
+function handleSaveFuel(e){
+  e.preventDefault();
+  const date = document.getElementById('f_date')?.value || today();
+  const km = parseInt(document.getElementById('f_km')?.value, 10);
+  const liters = parseFloat(document.getElementById('f_liters')?.value);
+  const ppl = parseFloat(document.getElementById('f_ppl')?.value);
+  const station = document.getElementById('f_station')?.value || '';
+  if(isNaN(km) || isNaN(liters) || isNaN(ppl)){ showToast('Verifica los números ingresados.', false); return; }
+  fuels.push({ id:uid(), date, km, liters, ppl, gasStation:station });
+  DB.set('fuels', fuels);
+  closeModal('m_fuel');
+  showToast('Carga de gasolina registrada.');
+  renderApp();
+}
+
+function deleteFuel(id){
+  if(!confirm('¿Eliminar esta carga de gasolina?')) return;
+  fuels = fuels.filter(f => f.id !== id);
+  DB.set('fuels', fuels);
+  showToast('Registro eliminado.');
+  renderApp();
+}
+
+/* Modal: Service */
+function openServiceModal(preselectType = ''){
+  const curKm = getCurrentOdometer();
+  const modalHTML = `
+  <div id="m_svc" class="modal-overlay" onclick="if(event.target.id==='m_svc') closeModal('m_svc')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>🔧 Registrar Servicio</h2>
+        <button class="btn btn-secondary btn-icon" onclick="closeModal('m_svc')" type="button">✕</button>
+      </div>
+      <form onsubmit="handleSaveService(event)">
+        <div class="modal-body">
+          <div style="margin-bottom:14px">
+            <label class="field-label">Fecha del servicio</label>
+            <input type="date" id="s_date" value="${today()}" required/>
+          </div>
+          <div style="margin-bottom:14px">
+            <label class="field-label">Tipo de servicio</label>
+            <select id="s_type" required>
+              <option value="">— Selecciona —</option>
+              <option value="oil" ${preselectType==='oil'?'selected':''}>🛢️ Cambio de aceite y filtro</option>
+              <option value="brakes">🛑 Frenos (balatas / pastillas)</option>
+              <option value="filters">🌬️ Filtros (aire / cabina)</option>
+              <option value="tires">🛞 Llantas (rotación / balanceo)</option>
+              <option value="battery">🔋 Batería</option>
+              <option value="ac">❄️ Aire acondicionado</option>
+              <option value="spark">⚡ Bujías de encendido</option>
+              <option value="coolant">💧 Anticongelante / Radiador</option>
+              <option value="other">🔧 Mantenimiento general / Otro</option>
+            </select>
+          </div>
+          <div style="margin-bottom:14px">
+            <label class="field-label">Odómetro al realizarlo (km)</label>
+            <input type="number" id="s_km" value="${curKm}" min="0" required/>
+          </div>
+          <div style="margin-bottom:14px">
+            <label class="field-label">Costo total ($ MXN, opcional)</label>
+            <input type="number" id="s_cost" step="0.01" min="0" placeholder="Ej: 850"/>
+          </div>
+          <div style="margin-bottom:14px">
+            <label class="field-label">Notas (taller, marca de aceite…)</label>
+            <input type="text" id="s_notes" placeholder="Ej: Mobil 1 5W-30 con filtro OEM"/>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary" style="flex:1">Guardar</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('m_svc')">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+  document.getElementById('modalContainer').innerHTML = modalHTML;
+  setTimeout(() => document.getElementById('m_svc')?.classList.add('active'), 10);
+}
+
+function handleSaveService(e){
+  e.preventDefault();
+  const date = document.getElementById('s_date')?.value || today();
+  const type = document.getElementById('s_type')?.value;
+  const km = parseInt(document.getElementById('s_km')?.value, 10);
+  const cost = parseFloat(document.getElementById('s_cost')?.value) || null;
+  const notes = document.getElementById('s_notes')?.value || '';
+  if(!type || isNaN(km)){ showToast('Selecciona el tipo y kilometraje.', false); return; }
+  log.push({ id:uid(), date, type, km, cost, notes });
+  DB.set('log', log);
+  closeModal('m_svc');
+  showToast(`Servicio ${svcLabel(type)} registrado.`);
+  renderApp();
+}
+
+function deleteService(id){
+  if(!confirm('¿Eliminar este servicio del historial?')) return;
+  log = log.filter(e => e.id !== id);
+  DB.set('log', log);
+  showToast('Servicio eliminado.');
+  renderApp();
+}
+
+/* Modal: Aprende Detail */
+function openAprendeDetailModal(encodedTitle){
+  const title = decodeURIComponent(encodedTitle);
+  const card = APRENDE_DATA.find(c => c.title === title);
+  if(!card) return;
+
+  const modalHTML = `
+  <div id="m_aprende_detail" class="modal-overlay" onclick="if(event.target.id==='m_aprende_detail') closeModal('m_aprende_detail')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="source-badge">
+          <span>${card.sourceIcon}</span>
+          <span>${card.sourceFull}</span>
+        </div>
+        <button class="btn btn-secondary btn-icon" onclick="closeModal('m_aprende_detail')" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <span class="badge badge-cyan" style="margin-bottom:8px">${card.cat}</span>
+        <h2 style="font-size:17px;color:var(--text-main);margin-bottom:12px;line-height:1.4">${card.title}</h2>
+        <p style="font-size:13.5px;color:var(--text-muted);line-height:1.65;margin-bottom:16px">
+          ${card.desc}
+        </p>
+        <div class="card-sub" style="border-left:3.5px solid var(--green);background:var(--green-soft);padding:14px;border-radius:var(--radius-md)">
+          <b style="color:var(--green-text);font-size:12.5px;display:block;margin-bottom:4px">💡 Consejo Práctico:</b>
+          <div style="font-size:13px;color:var(--text-main)">${card.tip}</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-full" onclick="closeModal('m_aprende_detail')">Entendido</button>
+      </div>
+    </div>
+  </div>`;
+  document.getElementById('modalContainer').innerHTML = modalHTML;
+  setTimeout(() => document.getElementById('m_aprende_detail')?.classList.add('active'), 10);
+}
+
+/* ==========================================================================
+   INITIALIZATION
+   ========================================================================== */
+window.addEventListener('DOMContentLoaded', () => {
+  currentAprendeList.sort(() => Math.random() - 0.5);
+  renderApp();
+});
+currentAprendeList.sort(() => Math.random() - 0.5);
+renderApp();
+</script>
+</body>
+</html>
